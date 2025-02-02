@@ -1,0 +1,158 @@
+# Playtime Commands Reference
+
+## /playtime
+Shows your own playtime statistics.
+
+**Permission:** `playtime`  
+**Default Access:** Enabled for all players
+
+## /playtime \<playername>
+View another player's playtime statistics.
+
+**Permission:** `playtime.others`  
+**Default Access:** Disabled
+
+### Playtime subcommands
+
+**Permission:** `playtime.others.modify`  
+**Default Access:** Disabled
+
+#### /playtime \<playername> add \<time>
+Add playtime to a specified player. 
+
+**Time Format:**
+- Multiple time units can be specified, separated by commas
+- Player's total playtime cannot exceed `Long.MAX_VALUE` (approximately 14.6 million years)
+
+**Examples:**
+```bash
+/playtime TheGabro add 1d,4h,3m 
+/playtime Steve add 20s,1y,3d 
+```
+
+#### /playtime \<playername> remove \<time>
+Remove playtime from a specified player. 
+
+**Time Format:**
+- Multiple time units can be specified, separated by commas
+- Player's total playtime cannot go below `0`
+
+**Examples:**
+```bash
+/playtime TheGabro remove 1d,4h,3m 
+/playtime Steve remove 20s,1y,3d 
+```
+
+#### /playtime \<playername> reset
+Reset a player's complete data.
+
+**Usage:**  
+- Use player name to reset specific player
+- Use `*` instead of `<playername>` to reset all users (database and server records)
+
+**Important:** This action cannot be undone. Removes:
+- Playtime data
+- Server tracking data
+- All achieved goals
+
+## /playtimegoal
+Opens the goal management interface.
+
+**Permission:** `playtime.goal`  
+**Default Access:** Disabled
+
+### Playtimegoal subcommands
+
+**Permission:** `playtime.goal`  
+**Default Access:** Disabled
+
+#### /playtimegoal set \<goalname> time:\<time> [activate:true/false]
+Create or modify playtime goals.
+
+**Parameters:**
+- `time`: Required playtime
+- `activate`: Optional, defaults to `false` . If a goal is set to `false`, the goal completion check schedule will not take it into consideration. 
+
+**Time Format:**
+- Multiple time units can be specified, separated by commas
+
+**Examples:**
+```bash
+/playtimegoal set goal1 time:30d,20h activate:true
+# Creates a new goal named "goal1" that requires 30 days and 20 hours to complete
+# The goal will be active (can be achieved by players)
+
+/playtimegoal set goal1 time:35d,20h
+# Updates the existing "goal1" to require 35 days and 20 hours instead
+# Since activate parameter is not specified, it keeps its previous activation state
+
+/playtimegoal set goal2 time:30d,20h 
+# Creates a new goal named "goal2" that requires 30 days and 20 hours to complete
+# Since activate parameter is not specified, it is set to false by default
+```
+
+### /playtimegoal remove \<goalname>
+Delete an existing playtime goal.
+
+**Example:**
+```bash
+/playtimegoal remove goal1
+```
+
+## /playtimeaverage
+Display average playtime across all stored players.
+
+**Permission:** `playtime.average`  
+**Default Access:** Disabled
+
+## /playtimepercentage \<time>
+Shows statistics for players meeting or exceeding specified playtime.
+
+**Permission:** `playtime.percentage`  
+**Default Access:** Disabled
+
+**Time Format:**
+- Multiple time units can be specified, separated by commas
+
+**Example:**
+```bash
+/playtimepercentage 30d
+#Shows the percentage and number of players who have played for 30 days or more
+```
+
+## /playtimetop \<amount> [page]
+Displays a leaderboard of players with highest playtime.
+
+**Permission:** `playtime.top`  
+**Default Access:** Disabled
+
+**Usage:**  
+- Maximum amount is 100
+- Pages are represented as p1, p2, p3... (up to p10)
+- Each page displays 10 players maximum
+- If page is not specified, defaults to first page (p1)
+
+**Example:**
+```bash
+/playtimetop 30 p1
+#Shows the first page of top 30 players sorted by playtime
+/playtimetop 30 p2
+#Shows the second page of top 30 players sorted by playtime
+```
+
+## /playtimereload
+Refreshes system configuration and goals.
+
+**Effects:**
+- Reloads config.yml
+- Reloads goals
+- Restarts goal completion check schedule
+
+**Permission:** `playtime.reload`  
+**Default Access:** Disabled
+
+## Global Permission
+Using `playtime.*` grants access to all playtime commands.
+
+**Permission:** `playtime.*`  
+**Default Access:** OP only
