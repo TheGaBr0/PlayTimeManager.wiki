@@ -99,6 +99,14 @@ Delete an existing playtime goal.
 /playtimegoal remove goal1
 ```
 
+#### /playtimegoal rename \<goalname> \<newgoalname>
+Rename an existing goal 
+
+**Example:**
+```bash
+/playtimegoal rename goal2 goal1
+```
+
 ## /playtimeaverage
 Display average playtime across all stored players.
 
