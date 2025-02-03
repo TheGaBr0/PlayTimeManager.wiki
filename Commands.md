@@ -17,7 +17,7 @@ View another player's playtime statistics.
 **Permission:** `playtime.others.modify`  
 **Default Access:** Disabled
 
-#### /playtime \<playername> add \<time>
+### /playtime \<playername> add \<time>
 Add playtime to a specified player. 
 
 **Time Format:**
@@ -30,7 +30,7 @@ Add playtime to a specified player.
 /playtime Steve add 20s,1y,3d 
 ```
 
-#### /playtime \<playername> remove \<time>
+### /playtime \<playername> remove \<time>
 Remove playtime from a specified player. 
 
 **Time Format:**
@@ -43,7 +43,7 @@ Remove playtime from a specified player.
 /playtime Steve remove 20s,1y,3d 
 ```
 
-#### /playtime \<playername> reset
+### /playtime \<playername> reset
 Reset a player's complete data.
 
 **Usage:**  
@@ -66,7 +66,7 @@ Opens the goal management interface.
 **Permission:** `playtime.goal`  
 **Default Access:** Disabled
 
-#### /playtimegoal set \<goalname> time:\<time> [activate:true/false]
+### /playtimegoal set \<goalname> time:\<time> [activate:true/false]
 Create or modify playtime goals.
 
 **Parameters:**
@@ -99,7 +99,7 @@ Delete an existing playtime goal.
 /playtimegoal remove goal1
 ```
 
-#### /playtimegoal rename \<goalname> \<newgoalname>
+### /playtimegoal rename \<goalname> \<newgoalname>
 Rename an existing goal 
 
 **Example:**
