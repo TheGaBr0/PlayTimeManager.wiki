@@ -11,7 +11,7 @@
 #### Last Seen Information
 | Placeholder | Description |
 |------------|-------------|
-| `%PTM_Lastseen_<nickname>%` | Shows when a specific player was last seen (timestamp) |
+| `%PTM_Lastseen_<nickname>%` | Shows when a specific player was last seen (date) |
 | `%PTM_Lastseen_Elapsed_<nickname>%` | Shows how long it's been since a player was last seen (formatted duration) |
 
 #### Leaderboard Placeholders
@@ -19,7 +19,7 @@
 |------------|-------------|-------------|
 | `%PTM_PlayTime_Top_#%` | Shows the playtime of the player at position `#` on the leaderboard | Maximum value for `#` is 100 |
 | `%PTM_Nickname_Top_#%` | Shows the username of the player at position `#` on the leaderboard | Maximum value for `#` is 100 |
-| `%PTM_Lastseen_Top_#%` | Shows when the player at position `#` was last seen | Maximum value for `#` is 100 |
+| `%PTM_Lastseen_Top_#%` | Shows when the player at position `#` was last seen (date) | Maximum value for `#` is 100 |
 | `%PTM_Lastseen_Elapsed_Top_#%` | Shows how long it's been since the player at position `#` was last seen | Maximum value for `#` is 100 |
 
 ### Error Messages
