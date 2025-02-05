@@ -22,6 +22,9 @@
 | `%PTM_Lastseen_Top_#%` | Shows when the player at position `#` was last seen (date) | Maximum value for `#` is 100 |
 | `%PTM_Lastseen_Elapsed_Top_#%` | Shows how long it's been since the player at position `#` was last seen | Maximum value for `#` is 100 |
 
+### Datetime format
+You can format the datetime information displayed by the placeholders by modifying the field `datetime-format` in the main config file. 
+
 ### Error Messages
 Placeholders may return the following error messages:
 - `"Error: wrong nickname?"` - When the specified player doesn't exist
