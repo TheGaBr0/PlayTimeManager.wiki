@@ -1,5 +1,16 @@
 # Playtime Commands Reference
 
+List of available commands:
+
+- [/playtime](#playtime) 
+- [/playtime \<playername\>](#playtime-playername)
+- [/playtimegoal](#playtimegoal)
+- [/playtimeaverage](#playtimeaverage)
+- [/playtimepercentage](#playtimepercentage-time)
+- [/playtimetop](#playtimetop-amount-page)
+- [/playtimereload](#playtimereload)
+
+
 ## /playtime
 Shows your own playtime statistics.
 
