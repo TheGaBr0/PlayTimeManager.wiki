@@ -25,11 +25,11 @@ View another player's playtime statistics.
 
 ### Playtime subcommands
 
-**Permission:** `playtime.others.modify`  
-**Default Access:** Disabled
-
 ### /playtime \<playername> add \<time>
 Add playtime to a specified player. 
+
+**Permission:** `playtime.others.modify`  
+**Default Access:** Disabled
 
 **Time Format:**
 - Multiple time units can be specified, separated by commas
@@ -42,7 +42,10 @@ Add playtime to a specified player.
 ```
 
 ### /playtime \<playername> remove \<time>
-Remove playtime from a specified player. 
+Remove playtime from a specified player.
+
+**Permission:** `playtime.others.modify`  
+**Default Access:** Disabled 
 
 **Time Format:**
 - Multiple time units can be specified, separated by commas
@@ -57,6 +60,9 @@ Remove playtime from a specified player.
 ### /playtime \<playername> reset
 Reset a player's complete data.
 
+**Permission:** `playtime.others.modify`  
+**Default Access:** Disabled
+
 **Usage:**  
 - Use player name to reset specific player
 - Use `*` instead of `<playername>` to reset all users (database and server records)
@@ -65,6 +71,20 @@ Reset a player's complete data.
 - Playtime data
 - Server tracking data
 - All achieved goals
+
+### /playtime \<playername> stats
+Shows playtime stats of the specified player.
+
+**Permission:** `playtime.others.stats`  
+**Default Access:** Disabled
+
+This includes:
+- Playtime
+- Artificial playtime (modified with add/remove subcommands)
+- Join date
+- Last seen date
+- Time elapsed since last seen date
+- Goals achieved
 
 ## /playtimegoal
 Opens the goal management interface.
@@ -139,15 +159,17 @@ Shows statistics for players meeting or exceeding specified playtime.
 #Shows the percentage and number of players who have played for 30 days or more
 ```
 
-## /playtimetop \<amount> [page]
-Displays a leaderboard of players with highest playtime.
+## /playtimetop [page]
+Displays a leaderboard of the 100 players with highest playtime.
 
 **Permission:** `playtime.top`  
 **Default Access:** Disabled
 
+>⚠️The chat output of this command can be completely customized in config.yml.
+
 **Usage:**  
-- Maximum amount is 100
-- Pages are represented as p1, p2, p3... (up to p10)
+- Maximum amount is 100 and can't currently be changed
+- Pages are represented as p1, p2, p3... (up to p10). These are not mandatory and you can use the clickable arrows in chat to switch page. 
 - Each page displays 10 players maximum
 - If page is not specified, defaults to first page (p1)
 
@@ -159,11 +181,12 @@ Displays a leaderboard of players with highest playtime.
 #Shows the second page of top 30 players sorted by playtime
 ```
 
+
 ## /playtimereload
 Refreshes system configuration and goals.
 
 **Effects:**
-- Reloads config.yml
+- Reloads config.yaml
 - Reloads goals
 - Restarts goal completion check schedule
 
