@@ -7,7 +7,7 @@ List of available commands:
 - [/playtimegoal](#playtimegoal)
 - [/playtimeaverage](#playtimeaverage)
 - [/playtimepercentage](#playtimepercentage-time)
-- [/playtimetop](#playtimetop-amount-page)
+- [/playtimetop](#playtimetop-page)
 - [/playtimereload](#playtimereload)
 
 
