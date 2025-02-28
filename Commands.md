@@ -71,7 +71,7 @@ Resets playtime data of players.
 
 **Usage:**  
 - Use player name to reset specific player
-- Use `*` instead of `<playername>` to apply the reset action to all users 
+- Use `*` instead of `<playername>` to apply the reset action to all users. This requires the permission `playtime.others.modify.all` 
 - If no parameter is specified, it defaults to `all`. 
 
 **Parameters:**
