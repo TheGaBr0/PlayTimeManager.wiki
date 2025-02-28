@@ -9,24 +9,28 @@ List of available commands:
 - [/playtimepercentage](#playtimepercentage-time)
 - [/playtimetop](#playtimetop-page)
 - [/playtimereload](#playtimereload)
+- [/playtimebackup](#playtimebackup)
 
 
-## /playtime
+## `/playtime`
 Shows your own playtime statistics.
+
 
 **Permission:** `playtime`  
 **Default Access:** Enabled for all players
 
-## /playtime \<playername>
-View another player's playtime statistics.
+## `/playtime <playername>`
+Shows another player's playtime.
 
 **Permission:** `playtime.others`  
 **Default Access:** Disabled
 
 ### Playtime subcommands
 
-### /playtime \<playername> add \<time>
-Add playtime to a specified player. 
+### `/playtime <playername> add <time>`
+Adds playtime to a specified player. 
+
+>⚠️️️ This will modify the artificial playtime record. It will not affect the server's `play_one_minute` statistic or the actual playtime stored by the plugin. Instead, it will only update an additional record that is combined with the actual playtime.
 
 **Permission:** `playtime.others.modify`  
 **Default Access:** Disabled
@@ -41,8 +45,10 @@ Add playtime to a specified player.
 /playtime Steve add 20s,1y,3d 
 ```
 
-### /playtime \<playername> remove \<time>
-Remove playtime from a specified player.
+### `/playtime <playername> remove <time>`
+Removes playtime from a specified player.
+
+>⚠️️️ This will modify the artificial playtime record. It will not affect the server's `play_one_minute` statistic or the actual playtime stored by the plugin. Instead, it will only update an additional record that is combined with the actual playtime.
 
 **Permission:** `playtime.others.modify`  
 **Default Access:** Disabled 
@@ -57,22 +63,28 @@ Remove playtime from a specified player.
 /playtime Steve remove 20s,1y,3d 
 ```
 
-### /playtime \<playername> reset
-Reset a player's complete data.
+### `/playtime <playername> reset [all|db|stats]`
+Resets playtime data of players.
 
 **Permission:** `playtime.others.modify`  
 **Default Access:** Disabled
 
 **Usage:**  
 - Use player name to reset specific player
-- Use `*` instead of `<playername>` to reset all users (database and server records)
+- Use `*` instead of `<playername>` to apply the reset action to all users 
+- If no parameter is specified, it defaults to `all`. 
 
-**Important:** This action cannot be undone. Removes:
-- Playtime data
-- Server tracking data
-- All achieved goals
+**Parameters:**
+- `all`: Resets both database records and the server's playtime statistics.
+- `db`: reset database records only. This inlcudes:
+    - Total playtime (both artificial and actual)
+    - Achieved goals
+    - First join and last seen data
+- `stats`: Resets only the server's `play_one_minute` statistic, which is stored in the world's stats folder.
 
-### /playtime \<playername> stats
+**Important:** This action cannot be undone. 
+
+### `/playtime <playername> stats`
 Shows playtime stats of the specified player.
 
 **Permission:** `playtime.others.stats`  
@@ -86,7 +98,7 @@ This includes:
 - Time elapsed since last seen date
 - Goals achieved
 
-## /playtimegoal
+## `/playtimegoal`
 Opens the goal management interface.
 
 **Permission:** `playtime.goal`  
@@ -97,8 +109,8 @@ Opens the goal management interface.
 **Permission:** `playtime.goal`  
 **Default Access:** Disabled
 
-### /playtimegoal set \<goalname> time:\<time> [activate:true/false]
-Create or modify playtime goals.
+### `/playtimegoal set <goalname> time:<time> [activate:true/false]`
+Creates or modifies playtime goals.
 
 **Parameters:**
 - `time`: Required playtime
@@ -122,29 +134,29 @@ Create or modify playtime goals.
 # Since activate parameter is not specified, it is set to false by default
 ```
 
-### /playtimegoal remove \<goalname>
-Delete an existing playtime goal.
+### `/playtimegoal remove <goalname>`
+Deletes an existing playtime goal.
 
 **Example:**
 ```bash
 /playtimegoal remove goal1
 ```
 
-### /playtimegoal rename \<goalname> \<newgoalname>
-Rename an existing goal 
+### `/playtimegoal rename <goalname> <newgoalname>`
+Renames an existing goal 
 
 **Example:**
 ```bash
 /playtimegoal rename goal2 goal1
 ```
 
-## /playtimeaverage
-Display average playtime across all stored players.
+## `/playtimeaverage`
+Displays average playtime across all stored players.
 
 **Permission:** `playtime.average`  
 **Default Access:** Disabled
 
-## /playtimepercentage \<time>
+## `/playtimepercentage <time>`
 Shows statistics for players meeting or exceeding specified playtime.
 
 **Permission:** `playtime.percentage`  
@@ -159,13 +171,13 @@ Shows statistics for players meeting or exceeding specified playtime.
 #Shows the percentage and number of players who have played for 30 days or more
 ```
 
-## /playtimetop [page]
+## `/playtimetop [page]`
 Displays a leaderboard of the 100 players with highest playtime.
 
 **Permission:** `playtime.top`  
 **Default Access:** Disabled
 
->⚠️The chat output of this command can be completely customized in config.yml.
+>✅ The chat output of this command can be completely customized in config.yml.
 
 **Usage:**  
 - Maximum amount is 100 and can't currently be changed
@@ -182,7 +194,7 @@ Displays a leaderboard of the 100 players with highest playtime.
 ```
 
 
-## /playtimereload
+## `/playtimereload`
 Refreshes system configuration and goals.
 
 **Effects:**
@@ -191,6 +203,12 @@ Refreshes system configuration and goals.
 - Restarts goal completion check schedule
 
 **Permission:** `playtime.reload`  
+**Default Access:** Disabled
+
+## `/playtimebackup` 
+Triggers a  manual database backup.
+
+**Permission:** `playtime.backup`  
 **Default Access:** Disabled
 
 ## Global Permission
