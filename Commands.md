@@ -99,6 +99,8 @@ This includes:
 - Goals achieved
 
 ## `/playtimegoal`
+> For a tutorial on goals you can take a look [here](./Goals).
+
 Opens the goal management interface.
 
 **Permission:** `playtime.goal`  
