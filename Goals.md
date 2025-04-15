@@ -1,5 +1,3 @@
-# WORK IN PROGRESS
-
 # 🎯 Playtime Goals Tutorial
 
 Welcome to the PlayTimeManager **Goal System**! This guide walks you through creating, managing, and customizing playtime goals to reward your players for their dedication.
