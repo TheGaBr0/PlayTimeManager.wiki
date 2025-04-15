@@ -7,3 +7,4 @@ This wiki serves as a comprehensive guide to help you understand and make the mo
 ## Quick Links
 - [Commands and permissions](./Commands)
 - [Placeholders](./Placeholders)
+- [Goals](./Goals)
