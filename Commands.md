@@ -83,7 +83,7 @@ Resets playtime data of players.
     - First join and last seen data
 - `stats`: Resets only the server's `play_one_minute` statistic, which is stored in the world's stats folder.
 - `joinstreak`: Resets both absolute and relative join streak records to 0.
-    - Learn about different types of join streaks [here](./Join-streaks). 
+    - Learn about different types of join streaks [here](./Joinstreaks). 
 
 **Important:** This action cannot be undone. 
 
