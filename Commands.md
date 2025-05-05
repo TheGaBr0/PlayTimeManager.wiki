@@ -203,7 +203,7 @@ Displays a leaderboard of the 100 players with highest playtime.
 ```
 
 ## `/playtimejoinstreak`
-> 🔎 For a tutorial on join streak based rewards you can take a look [here](./Join-streaks).
+> 🔎 For a tutorial on join streak based rewards you can take a look [here](./Joinstreaks).
 
 Opens the join streak rewards management GUI
 
@@ -227,7 +227,7 @@ Opens the GUI to claim available rewards
 **Permission:** `playtime.joinstreak.claim` 
 **Default Access:** Enabled
 
-`playtime.joinstreak.claim` grants the permission to use `/claimrewards`. As explained [here](./Join-streaks) this allows players to manually claim their rewards based on their current join streak.<br>
+`playtime.joinstreak.claim` grants the permission to use `/claimrewards`. As explained [here](./Joinstreaks) this allows players to manually claim their rewards based on their current join streak.<br>
 
 Alternatively, players with the `playtime.joinstreak.claim.automatic` permission will automatically receive their rewards without needing to use the command.
 
