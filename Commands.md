@@ -8,9 +8,10 @@ List of available commands:
 - [/playtimeaverage](#playtimeaverage)
 - [/playtimepercentage](#playtimepercentage-time)
 - [/playtimetop](#playtimetop-page)
+- [/playtimejoinstreak](#playtimejoinstreak)
+- [/claimrewards](#claimrewards)
 - [/playtimereload](#playtimereload)
 - [/playtimebackup](#playtimebackup)
-
 
 ## `/playtime`
 Shows your own playtime statistics.
@@ -63,7 +64,7 @@ Removes playtime from a specified player.
 /playtime Steve remove 20s,1y,3d 
 ```
 
-### `/playtime <playername> reset [all|db|stats]`
+### `/playtime <playername> reset [all|db|stats|joinstreak]`
 Resets playtime data of players.
 
 **Permission:** `playtime.others.modify`  
@@ -76,11 +77,13 @@ Resets playtime data of players.
 
 **Parameters:**
 - `all`: Resets both database records and the server's playtime statistics.
-- `db`: reset database records only. This inlcudes:
+- `db`: Resets database records only. This inlcudes:
     - Total playtime (both artificial and actual)
     - Achieved goals
     - First join and last seen data
 - `stats`: Resets only the server's `play_one_minute` statistic, which is stored in the world's stats folder.
+- `joinstreak`: Resets both absolute and relative join streak records to 0.
+    - Learn about different types of join streaks [here](./Joinstreaks). 
 
 **Important:** This action cannot be undone. 
 
@@ -104,7 +107,8 @@ This includes:
 Opens the goal management interface.
 
 **Permission:** `playtime.goal`  
-**Default Access:** Disabled
+**Default Access:** Disabled <br>
+**Alias:** `/ptgoal`
 
 ### Playtimegoal subcommands
 
@@ -156,13 +160,15 @@ Renames an existing goal
 Displays average playtime across all stored players.
 
 **Permission:** `playtime.average`  
-**Default Access:** Disabled
+**Default Access:** Disabled<br>
+**Alias:** `/ptavg`
 
 ## `/playtimepercentage <time>`
 Shows statistics for players meeting or exceeding specified playtime.
 
 **Permission:** `playtime.percentage`  
-**Default Access:** Disabled
+**Default Access:** Disabled<br>
+**Alias:** `/ptpercent`
 
 **Time Format:**
 - Multiple time units can be specified, separated by commas
@@ -177,9 +183,10 @@ Shows statistics for players meeting or exceeding specified playtime.
 Displays a leaderboard of the 100 players with highest playtime.
 
 **Permission:** `playtime.top`  
-**Default Access:** Disabled
+**Default Access:** Disabled <br>
+**Alias:** `/pttop`
 
->✅ The chat output of this command can be completely customized in config.yml.
+>✅ The chat output of this command can be completely customized in `Translation/Commands/commands-config.yml`.
 
 **Usage:**  
 - Maximum amount is 100 and can't currently be changed
@@ -195,6 +202,34 @@ Displays a leaderboard of the 100 players with highest playtime.
 #Shows the second page of top 30 players sorted by playtime
 ```
 
+## `/playtimejoinstreak`
+> 🔎 For a tutorial on join streak based rewards you can take a look [here](./Joinstreaks).
+
+Opens the join streak rewards management GUI
+
+**Permission:** `playtime.joinstreak`  
+**Default Access:** Disabled <br>
+**Alias:** `/ptjsk`
+
+### Playtimejoinstreak subcommands
+
+### `/playtimejoinstreak seeplayer <playername>`
+Opens the **same visual GUI** as `/claimrewards`, but viewed from the perspective of the **target player**.
+
+> ⚠️ **Important:** This GUI is **read-only** when viewing another player’s rewards. Admins **cannot claim or modify** rewards through this interface.
+
+**Permission:** `playtime.joinstreak.seeplayer`  
+**Default Access:** Disabled
+
+## `/claimrewards`
+Opens the GUI to claim available rewards
+
+**Permission:** `playtime.joinstreak.claim` 
+**Default Access:** Enabled
+
+`playtime.joinstreak.claim` grants the permission to use `/claimrewards`. As explained [here](./Joinstreaks) this allows players to manually claim their rewards based on their current join streak.<br>
+
+Alternatively, players with the `playtime.joinstreak.claim.automatic` permission will automatically receive their rewards without needing to use the command.
 
 ## `/playtimereload`
 Refreshes system configuration and goals.
@@ -205,13 +240,15 @@ Refreshes system configuration and goals.
 - Restarts goal completion check schedule
 
 **Permission:** `playtime.reload`  
-**Default Access:** Disabled
+**Default Access:** Disabled <br>
+**Alias:** `/ptreload`
 
 ## `/playtimebackup` 
 Triggers a  manual database backup.
 
 **Permission:** `playtime.backup`  
-**Default Access:** Disabled
+**Default Access:** Disabled <br>
+**Alias:** `/ptbkp`
 
 ## Global Permission
 Using `playtime.*` grants access to all playtime commands.
