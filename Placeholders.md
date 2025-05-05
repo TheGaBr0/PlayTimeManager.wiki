@@ -30,6 +30,13 @@
 | `%PTM_lastseen_elapsed_top_#_<rank>%` | Displays the elapsed time (in specified time unit) since the player ranked `<rank>` was last seen on the server | - Maximum value for `<rank>` is 100<br>- Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years) |
 | `%PTM_lp_prefix_top_<rank>%` | Displays the LuckPerms prefix for the player ranked `<rank>` on the leaderboard | - Maximum value for `<rank>` is 100<br>- Requires LuckPerms plugin to be installed and enabled |
 
+#### Join streak placeholders
+| Placeholder | Description | Details |
+|------------|-------------|-------------|
+| `%PTM_joinstreak%` | Displays the current player's absolute join streak | Learn about absolute join streaks [here](./Joinstreaks)|
+| `%PTM_joinstreak_<nickname>%` | Displays the absolute join streak for a specific player | Learn about absolute join streaks [here](./Joinstreaks) |
+
+
 
 ### Datetime format
 You can format the datetime information displayed by the placeholders by modifying the field `datetime-format` in the main config file. 
