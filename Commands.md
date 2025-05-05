@@ -83,7 +83,7 @@ Resets playtime data of players.
     - First join and last seen data
 - `stats`: Resets only the server's `play_one_minute` statistic, which is stored in the world's stats folder.
 - `joinstreak`: Resets both absolute and relative join streak records to 0.
-    - Learn about different types of join streaks [here](./Joinstreaks). 
+    - Learn about different types of join streaks [here](./Join-streaks). 
 
 **Important:** This action cannot be undone. 
 
@@ -203,7 +203,7 @@ Displays a leaderboard of the 100 players with highest playtime.
 ```
 
 ## `/playtimejoinstreak`
-> 🔎 For a tutorial on join streak based rewards you can take a look [here](./Joinstreaks).
+> 🔎 For a tutorial on join streak based rewards you can take a look [here](./Join-streaks).
 
 Opens the join streak rewards management GUI
 
@@ -227,7 +227,7 @@ Opens the GUI to claim available rewards
 **Permission:** `playtime.joinstreak.claim` 
 **Default Access:** Enabled
 
-`playtime.joinstreak.claim` grants the permission to use `/claimrewards`. As explained [here](./Joinstreaks) this allows players to manually claim their rewards based on their current join streak.<br>
+`playtime.joinstreak.claim` grants the permission to use `/claimrewards`. As explained [here](./Join-streaks) this allows players to manually claim their rewards based on their current join streak.<br>
 
 Alternatively, players with the `playtime.joinstreak.claim.automatic` permission will automatically receive their rewards without needing to use the command.
 
