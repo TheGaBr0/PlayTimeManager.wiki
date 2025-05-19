@@ -17,7 +17,7 @@
 |------------|-------------|-------------|
 | `%PTM_lastseen_<nickname>%` | Displays the last seen date for a specific player | Date format can be customized in config.yml<br>|
 | `%PTM_lastseen_elapsed_<nickname>%` | Displays the elapsed time since a specific player was last seen | Time format is automatically formatted |
-| `%PTM_lastseen_elapsed_#_<nickname>%` | Displays the elapsed time in a specific time unit since a player was last seen | - Time format is automatically formatted <br> - Available time units (`#`): seconds (s), minutes (m), hours (h), days (d), years (y) |
+| `%PTM_lastseen_elapsed_#_<nickname>%` | Displays the elapsed time in a specific time unit since a player was last seen | - Available time units (`#`): seconds (s), minutes (m), hours (h), days (d), years (y) |
 
 #### Leaderboard Placeholders
 | Placeholder | Description | Details |
