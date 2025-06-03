@@ -6,13 +6,18 @@ Welcome to the PlayTimeManager **Goal System**! This guide walks you through cre
 
 ## 📘 What Are Playtime Goals?
 
-Playtime goals are milestones based on a **specific amount of playtime**. When a player reaches the required playtime, the plugin **automatically executes all configured actions**.
+Playtime goals are milestones based on **configurable requirements**. When a player meets all configured requirements, the plugin **automatically executes all configured rewards**.
 
-These actions can include:
+Requirements can include:
 
-- 🎁 Granting permissions  
-- 🏷️ Assigning ranks (via LuckPerms)  
-- 🧠 Executing commands  
+- ⏱️ Specific amount of playtime (optional)
+- 🔑 Required permissions or group memberships
+- 📊 Placeholder conditions using PAPI placeholders
+
+Rewards can include:
+
+- ✅ Granting permissions and groups (via LuckPerms)  
+- 🛠️ Executing commands  
 - 💬 Sending messages  
 - 🔊 Playing sounds  
 
@@ -38,59 +43,112 @@ This GUI allows you to create, edit, and activate goals, assign rewards, and man
 
 ---
 
-## ⚒️ Creating or Modifying a Goal
+## ⚒️ Creating a New Goal
 
-Use the following command:
+To create a new goal:
 
-```bash
-/playtimegoal set <goalname> time:<time> [activate:true/false]
+1. Open the goal management GUI with `/playtimegoal`
+2. Click the **"Create New Goal"** button
+3. Follow the chat prompts to enter the goal name
+4. Configure requirements and rewards through the goal settings GUI
+
+---
+
+## ⚙️ Goal Settings
+
+Each goal has two main configuration sections accessible through the goal settings GUI:
+
+### 📋 Requirements Section
+
+Requirements determine what conditions must be met for a player to achieve the goal. **All configured requirements must be satisfied** for the goal to be completed.
+
+#### ⏱️ Time Requirement
+- Set a specific amount of playtime required
+- Time format supports: `y` (years), `d` (days), `h` (hours), `m` (minutes), `s` (seconds)
+- Example: `40d` for 40 days, `5h,30m` for 5 hours and 30 minutes
+
+#### 🔑 Permission Requirements
+- Require players to have specific permissions or group memberships
+- Example: `group.newbie` to require players to be in the "newbie" group
+
+#### 📊 Placeholder Conditions
+- Create powerful boolean conditions using PAPI placeholders
+- Supports placeholders from PlayTimeManager and other plugins
+- Uses two-operand expressions with these operators:
+  - `==` (equals)
+  - `!=` (not equals)
+  - `>` (greater than)
+  - `<` (less than)
+  - `>=` (greater than or equal)
+  - `<=` (less than or equal)
+
+**Special Placeholder:** `PLAYER_NAME` can be used to compare against the current player's name.
+
+##### Placeholder Condition Examples:
+
 ```
-
-### Parameters:
-
-- `goalname` – Unique identifier for the goal  
-- `time` – Required playtime to complete the goal  
-- `activate` – Optional (`true` or `false`), default is `false`
-
-### ⏱️ Time Format
-
-Time can include multiple units:  
-- `d` = days  
-- `h` = hours  
-- `m` = minutes  
-- `s` = seconds  
-
-Separate units with commas.
-
-#### Examples:
-
-```bash
-/playtimegoal set veteran time:40d activate:true
+%PTM_nickname_top_1% == PLAYER_NAME
 ```
-> Creates and activates a `veteran` goal that requires **40 days** of playtime.
+> Only gives the goal to the #1 player on the playtime leaderboard
+
+```
+%player_exp% >= 50
+```
+> Requires the player to be level 50 or higher (using PlaceholderAPI's official placeholders)
+
+```
+%vault_eco_balance% > 10000
+```
+> Requires the player to have more than $10,000 (using Vault economy placeholder)
+
+### 🎁 Rewards Section
+
+Configure what happens when a player completes the goal:
+
+- ✅ **Permission Rewards**: Grant permissions and groups automatically thanks to a LuckPerms integration
+- 🛠️ **Commands**: Execute server commands (using the `PLAYER_NAME` special placeholder for player name)
+- 💬 **Messages**: Send custom messages to the player
+- 🔊 **Sounds**: Play sounds for the player
 
 ---
 
 ## 🧪 Example: Veteran Goal
 
-Let’s say we want to reward your most loyal players with a **Veteran rank** after 40 days of playtime.
+Let's create a goal that rewards loyal players who have been in the "member" group and played for 40 days:
 
 ### Step 1: Create the Goal
+1. Use `/playtimegoal` and click "Create New Goal"
+2. Enter "veteran" as the goal name when prompted
 
-```bash
-/playtimegoal set veteran time:40d activate:true
-```
+### Step 2: Configure Requirements
+In the goal settings GUI, go to the **Requirements** section:
+- **Time**: Set to `40d`
+- **Permission**: Set to `group.member`
 
-### Step 2: Open the GUI
+### Step 3: Configure Rewards
+In the **Rewards** section:
+- **Permission**: Add `group.veteran`
+- **Command**: Add `/give %player% diamond 64`
+- **Message**: Add `&6Congratulations! You are now a server Veteran!`
+- **Sound**: Select `ENTITY_PLAYER_LEVELUP` (that's actually the default sound)
 
-Use `/playtimegoal`, select the `veteran` goal, and configure:
+### Step 4: Activate
+Make sure the goal is activated in the main goal settings (look for the red/green concrete button).
 
-- ✅ **Permission Reward**: `group.veteran`  
-- 🛠️ **Command**: `/give %player% diamond 3`  
-- 💬 **Message**: `&6You are now a server Veteran!`  
-- 🔊 **Sound**: Choose from a list (e.g., `ENTITY_PLAYER_LEVELUP`)
+---
 
-> All of these reward actions can be added and customized directly in the GUI — no manual config editing required!
+## 🧪 Example: Top Player Goal
+
+Create a goal that only the #1 playtime player can achieve:
+
+### Requirements:
+- **Placeholder Condition**: `%PTM_nickname_top_1% == PLAYER_NAME`
+
+### Rewards:
+- **Command**: `/broadcast %player% is our playtime champion!`
+- **Message**: `&6&lYou are the ultimate playtime champion!`
+
+This goal will automatically be achieved by whoever is currently #1 on the playtime leaderboard.
 
 ---
 
