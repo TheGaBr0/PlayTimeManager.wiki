@@ -54,6 +54,8 @@ reset-joinstreak:
 
 In this example, the streak resets after just one missed login.
 
+> ⚠️ **Important**: A value equal to or lower than 0 is automatically set to 1. This is because the system calculates the reset threshold as `missed-joins * cycle-duration`. When `missed-joins` is 0, this results in `0 * cycle = 0`, causing the streak to reset immediately since any time elapsed since the last login will be greater than 0.
+
 ### 🕰 Scheduled Resets via Cron  
 Login validity can be **scheduled using a cron expression** via the `streak-reset-schedule` field. The cron does **not** directly reset streaks, but instead defines how long a time window is considered valid for a login. If players miss their valid login window more times than allowed in `reset-joinstreak.missed-joins`, their streak will be reset.
 - `"0 0 0 * * ?"` → Every day at midnight (time window of 1 day)
