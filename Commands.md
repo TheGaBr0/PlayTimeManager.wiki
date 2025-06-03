@@ -71,16 +71,16 @@ Resets playtime data of players.
 **Default Access:** Disabled
 
 **Usage:**  
-- Use player name to reset specific player
 - Use `*` instead of `<playername>` to apply the reset action to all users. This requires the permission `playtime.others.modify.all` 
 - If no parameter is specified, it defaults to `all`. 
 
 **Parameters:**
 - `all`: Resets both database records and the server's playtime statistics.
-- `db`: Resets database records only. This inlcudes:
+- `db`: Resets database records only. This includes:
     - Total playtime (both artificial and actual)
     - Achieved goals
     - First join and last seen data
+    - Join streak data
 - `stats`: Resets only the server's `play_one_minute` statistic, which is stored in the world's stats folder.
 - `joinstreak`: Resets both absolute and relative join streak records to 0.
     - Learn about different types of join streaks [here](./Joinstreaks). 
@@ -116,29 +116,8 @@ Opens the goal management interface.
 **Default Access:** Disabled
 
 ### `/playtimegoal set <goalname> time:<time> [activate:true/false]`
-Creates or modifies playtime goals.
 
-**Parameters:**
-- `time`: Required playtime
-- `activate`: Optional, defaults to `false` . If a goal is set to `false`, the goal completion check schedule will not take it into consideration. 
-
-**Time Format:**
-- Multiple time units can be specified, separated by commas
-
-**Examples:**
-```bash
-/playtimegoal set goal1 time:30d,20h activate:true
-# Creates a new goal named "goal1" that requires 30 days and 20 hours to complete
-# The goal will be active (can be achieved by players)
-
-/playtimegoal set goal1 time:35d,20h
-# Updates the existing "goal1" to require 35 days and 20 hours instead
-# Since activate parameter is not specified, it keeps its previous activation state
-
-/playtimegoal set goal2 time:30d,20h 
-# Creates a new goal named "goal2" that requires 30 days and 20 hours to complete
-# Since activate parameter is not specified, it is set to false by default
-```
+>⚠️ This command has been removed in favor a new GUI button to create goals. 
 
 ### `/playtimegoal remove <goalname>`
 Deletes an existing playtime goal.
@@ -220,6 +199,15 @@ Opens the **same visual GUI** as `/claimrewards`, but viewed from the perspectiv
 
 **Permission:** `playtime.joinstreak.seeplayer`  
 **Default Access:** Disabled
+
+### `/playtimejoinstreak set <playername> <value>`
+Sets the target player's **relative join streak** to the specified value. 
+
+**Permission:** `playtime.others.modify`  
+**Default Access:** Disabled
+
+**Usage:** 
+- Use `*` instead of `<playername>` to apply the set action to all users. This requires the permission `playtime.others.modify.all` 
 
 ## `/claimrewards`
 Opens the GUI to claim available rewards
