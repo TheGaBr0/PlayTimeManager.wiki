@@ -128,7 +128,7 @@ In the goal settings GUI, go to the **Requirements** section:
 ### Step 3: Configure Rewards
 In the **Rewards** section:
 - **Permission**: Add `group.veteran`
-- **Command**: Add `/give %player% diamond 64`
+- **Command**: Add `/give PLAYER_NAME diamond 64`
 - **Message**: Add `&6Congratulations! You are now a server Veteran!`
 - **Sound**: Select `ENTITY_PLAYER_LEVELUP` (that's actually the default sound)
 
@@ -145,7 +145,7 @@ Create a goal that only the #1 playtime player can achieve:
 - **Placeholder Condition**: `%PTM_nickname_top_1% == PLAYER_NAME`
 
 ### Rewards:
-- **Command**: `/broadcast %player% is our playtime champion!`
+- **Command**: `/broadcast PLAYER_NAME is our playtime champion!`
 - **Message**: `&6&lYou are the ultimate playtime champion!`
 
 This goal will automatically be achieved by whoever is currently #1 on the playtime leaderboard.
