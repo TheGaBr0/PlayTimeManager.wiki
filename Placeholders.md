@@ -36,7 +36,8 @@
 | `%PTM_lastseen_elapsed_top_<rank>%` | Displays the elapsed time since the player ranked `<rank>` was last seen on the server | - Time format is automatically formatted <br> - Maximum value for `<rank>` is 100 |
 | `%PTM_lastseen_elapsed_top_#_<rank>%` | Displays the elapsed time (in specified time unit) since the player ranked `<rank>` was last seen on the server | - Maximum value for `<rank>` is 100<br>- Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years) |
 | `%PTM_lp_prefix_top_<rank>%` | Displays the LuckPerms prefix for the player ranked `<rank>` on the leaderboard | - Maximum value for `<rank>` is 100<br>- Requires LuckPerms plugin to be installed and enabled |
-|  `%PTM_rank%`  | Displays the current player's leaderboard position | If player is not on leaderboard, shows customizable message from `placeholder.not-in-leaderboard-message` config field | |  `%PTM_rank_<nickname>%`  | Displays the leaderboard position for a specific player | If player is not on leaderboard, shows customizable message from `placeholder.not-in-leaderboard-message` config field |
+|  `%PTM_rank%`  | Displays the current player's leaderboard position | If player is not on leaderboard, shows customizable message from `placeholder.not-in-leaderboard-message` config field | 
+|  `%PTM_rank_<nickname>%`  | Displays the leaderboard position for a specific player | If player is not on leaderboard, shows customizable message from `placeholder.not-in-leaderboard-message` config field |
 
 #### Join streak placeholders
 | Placeholder | Description | Details |
