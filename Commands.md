@@ -1,7 +1,9 @@
+
 # Playtime Commands Reference
+## Quick Navigation
+- [📋 Permissions Table](#playtime-plugin-permissions-table)
 
 List of available commands:
-
 - [/playtime](#playtime) 
 - [/playtime \<playername\>](#playtime-playername)
 - [/playtimegoal](#playtimegoal)
@@ -12,6 +14,8 @@ List of available commands:
 - [/claimrewards](#claimrewards)
 - [/playtimereload](#playtimereload)
 - [/playtimebackup](#playtimebackup)
+---
+- [Permissions table](#Playtime Plugin Permissions Table)
 
 ## `/playtime`
 Shows your own playtime statistics.
@@ -115,12 +119,16 @@ Opens the goal management interface.
 **Permission:** `playtime.goal`  
 **Default Access:** Disabled
 
-### `/playtimegoal set <goalname> time:<time> [activate:true/false]`
+### `/playtimegoal create <goalname>`
+Creates a new goal and sets it to inactive by default. 
 
->⚠️ This command has been removed in favor a new GUI button to create goals. 
+**Example:**
+```bash
+/playtimegoal create goal1
+```
 
 ### `/playtimegoal remove <goalname>`
-Deletes an existing playtime goal.
+Deletes an existing goal.
 
 **Example:**
 ```bash
@@ -243,3 +251,31 @@ Using `playtime.*` grants access to all playtime commands.
 
 **Permission:** `playtime.*`  
 **Default Access:** OP only
+
+
+
+# Playtime Plugin Permissions Table
+
+  
+
+| Permission | Commands Granted |
+|------------|------------------|
+| `playtime` | `/playtime` (view own playtime statistics) |
+| `playtime.others` | `/playtime <playername>` (view other players' playtime) |
+| `playtime.others.modify` | `/playtime <playername> add <time>` <br> `/playtime <playername> remove <time>`<br> `/playtime <playername> reset [all|db|stats|joinstreak]`  <br>`/playtimejoinstreak set <playername> <value>` |
+| `playtime.others.modify.all` | All `/playtime.others.modify` commands with `*` wildcard (apply to all users) |
+| `playtime.others.stats` | `/playtime <playername> stats` (view detailed stats of other players) |
+| `playtime.goal` | `/playtimegoal` (open goal management interface)<br> `/playtimegoal create <goalname>`<br> `/playtimegoal remove <goalname>`<br>`/playtimegoal rename <goalname> <newgoalname>` |
+| `playtime.average` | `/playtimeaverage` (view average playtime across all players) |
+| `playtime.percentage` | `/playtimepercentage <time>` (view statistics for players meeting specified playtime) |
+| `playtime.top` | `/playtimetop [page]` (view playtime leaderboard) |
+| `playtime.joinstreak` | `/playtimejoinstreak` (open join streak rewards management GUI) |
+| `playtime.joinstreak.seeplayer` | `/playtimejoinstreak seeplayer <playername>` (view another player's rewards GUI in read-only mode) |
+| `playtime.joinstreak.claim` | `/claimrewards` (manually claim available rewards) |
+| `playtime.joinstreak.claim.automatic` | Automatic reward claiming (no command needed - rewards are given automatically) |
+| `playtime.reload` | `/playtimereload` (reload configuration and goals) |
+| `playtime.backup` | `/playtimebackup` (trigger manual database backup) |
+|`playtime.hidefromleaderboard`| No commands - hides player from playtime leaderboard (requires LuckPerms)|
+| `playtime.*` | **All playtime commands** (global permission for all functionality) |
+
+  
