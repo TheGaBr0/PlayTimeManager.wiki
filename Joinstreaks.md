@@ -25,7 +25,7 @@ The Join Streak system in **PlayTimeManager** allows you to define rewards that 
 ## ⚠️ IMPORTANT ⚠️
 
 > **🚨 CHAT-BASED INPUT COMPATIBILITY**  
-> If the chat-based input system doesn't work properly in your server environment, please [read here](./Commonissues).
+> If the chat-based input system doesn't work properly in your server environment, please [read here](./Issues).
 
 ---
 
