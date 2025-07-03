@@ -22,6 +22,11 @@ streak-reset-schedule: "0/30 * * ? * *"
 
 The Join Streak system in **PlayTimeManager** allows you to define rewards that players can unlock by logging into the server across multiple days. These rewards can include messages, sounds, commands, permission grants, and more — all triggered based on a player's current join streak.
 
+## ⚠️ IMPORTANT ⚠️
+
+> **🚨 CHAT-BASED INPUT COMPATIBILITY**  
+> If the chat-based input system doesn't work properly in your server environment, please [read here](./Commonissues).
+
 ---
 
 ## 🧠 Understanding Join Streaks
