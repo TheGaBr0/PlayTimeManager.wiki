@@ -10,4 +10,4 @@ This wiki serves as a comprehensive guide to help you understand and make the mo
 - [Goals](./Goals)
 - [Join streaks](./Joinstreaks)
 ---
-- [Common issues](./Commonissues)
+- [Common issues](./Issues)
