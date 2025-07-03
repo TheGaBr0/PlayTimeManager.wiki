@@ -7,7 +7,7 @@ Welcome to the PlayTimeManager **Goal System**! This guide walks you through cre
 ## ⚠️ IMPORTANT ⚠️
 
 > **🚨 CHAT-BASED INPUT COMPATIBILITY**  
-> If the chat-based input system doesn't work properly in your server environment, please [read here](./Commonissues).
+> If the chat-based input system doesn't work properly in your server environment, please [read here](./Issues).
 
 > **🔐 ADMINISTRATOR ACCESS ONLY**  
 > The goal management GUI (`/playtimegoal`) is designed **exclusively for server administrators**. Only grant the `playtime.goal` permission to trusted staff members, as users with this permission can create, modify, or delete goals and execute powerful reward commands.
