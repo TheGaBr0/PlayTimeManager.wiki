@@ -17,6 +17,7 @@ Welcome to the PlayTimeManager **Goal System**! This guide walks you through cre
 ## 📘 What Are Playtime Goals?
 
 Playtime goals are milestones based on **configurable requirements**. When a player meets all configured requirements, the plugin **automatically executes all configured rewards**.
+Goals aren't currenlty **repeatable**, this means that, once a player completes a goal, it can't complete it again. 
 
 Requirements can include:
 
