@@ -4,10 +4,14 @@ PlayTime Manager is a high-performance Minecraft plugin designed to track and re
 
 This wiki serves as a comprehensive guide to help you understand and make the most of PlayTimeManager's features.
 
-## Quick Links
+## Index
+### Features
 - [Commands and permissions](./Commands)
 - [Placeholders](./Placeholders)
 - [Goals](./Goals)
 - [Join streaks](./Joinstreaks)
+---
+### Customizations
+- [Playtime custom formats](./playtime-formats)
 ---
 - [Common issues](./Issues)
