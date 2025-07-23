@@ -13,6 +13,7 @@ List of available commands:
 - [/playtimejoinstreak](#playtimejoinstreak)
 - [/claimrewards](#claimrewards)
 - [/playtimereload](#playtimereload)
+- [/playtimeattribute](#playtimeattribute)
 - [/playtimebackup](#playtimebackup)
 ---
 - [Permissions table](#Playtime Plugin Permissions Table)
@@ -68,7 +69,7 @@ Removes playtime from a specified player.
 /playtime Steve remove 20s,1y,3d 
 ```
 
-### `/playtime <playername> reset [all|db|stats|joinstreak]`
+### `/playtime <playername> reset [resettype]`
 Resets playtime data of players.
 
 **Permission:** `playtime.others.modify`  
@@ -76,18 +77,20 @@ Resets playtime data of players.
 
 **Usage:**  
 - Use `*` instead of `<playername>` to apply the reset action to all users. This requires the permission `playtime.others.modify.all` 
-- If no parameter is specified, it defaults to `all`. 
+- If no parameter is specified, it defaults to `everything`. 
 
-**Parameters:**
-- `all`: Resets both database records and the server's playtime statistics.
-- `db`: Resets database records only. This includes:
-    - Total playtime (both artificial and actual)
-    - Achieved goals
-    - First join and last seen data
-    - Join streak data
-- `stats`: Resets only the server's `play_one_minute` statistic, which is stored in the world's stats folder.
-- `joinstreak`: Resets both absolute and relative join streak records to 0.
-    - Learn about different types of join streaks [here](./Joinstreaks). 
+**Reset Types:**
+- `server_playtime`: Resets only the server's `PLAY_ONE_MINUTE` statistic (stored in world stats folder)
+- `playtime`: Resets database playtime records only (both artificial and actual playtime)
+- `last_seen`: Resets the last seen timestamp data
+- `first_join`: Resets the first join timestamp data  
+- `joinstreak`: Resets both absolute and relative join streak records to 0
+    - Learn about different types of join streaks [here](./Joinstreaks)
+- `joinstreak_rewards`: Resets join streak reward progress and restarts reward tracking
+- `goals`: Resets all completed goals data
+- `everything`: Resets all player data (equivalent to the old `all` parameter)
+    - Includes: playtime, goals, first join, last seen, and join streak data
+    - Does NOT reset server statistics - use `server_playtime` separately if needed
 
 **Important:** This action cannot be undone. 
 
@@ -104,6 +107,7 @@ This includes:
 - Last seen date
 - Time elapsed since last seen date
 - Goals achieved
+- Join streaks data
 
 ## `/playtimegoal`
 > For a tutorial on goals you can take a look [here](./Goals).
@@ -239,6 +243,16 @@ Refreshes system configuration and goals.
 **Default Access:** Disabled <br>
 **Alias:** `/ptreload`
 
+## `/playtimeattribute <playername> <attribute> [true|false]`
+Manages internal attributes of players in PlayTimeManager.
+
+**Permission:** `playtime.others.attributes`
+**Default Access:** Disabled <br>
+**Alias:** `/ptattr`
+
+**Available Attributes:**
+- `hidefromleaderboard`: Controls whether the player appears on playtime leaderboards. This affects `placeholders.playtime-leaderboard-blacklist` config field. 
+
 ## `/playtimebackup` 
 Triggers a  manual database backup.
 
@@ -275,7 +289,7 @@ Using `playtime.*` grants access to all playtime commands.
 | `playtime.joinstreak.claim.automatic` | Automatic reward claiming (no command needed - rewards are given automatically) |
 | `playtime.reload` | `/playtimereload` (reload configuration and goals) |
 | `playtime.backup` | `/playtimebackup` (trigger manual database backup) |
-|`playtime.hidefromleaderboard`| No commands - hides player from playtime leaderboard (requires LuckPerms)|
+|`playtime.others.attributes`| `/playtimeattribute <player> <attribute> [true\|false]` (manage players internal attributes of PlayTimeManager)|
 | `playtime.*` | **All playtime commands** (global permission for all functionality) |
 
   
