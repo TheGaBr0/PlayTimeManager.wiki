@@ -13,8 +13,6 @@ Custom playtime formats work with both internal plugin messages and PlaceholderA
 %PLACEHOLDER:format-name%
 ```
 
-Where `format-name` corresponds to the filename of your format definition (without the file extension).
-
 **Examples:**
 - Internal:
 ```
