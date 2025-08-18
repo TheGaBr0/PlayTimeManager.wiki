@@ -55,6 +55,7 @@ You can format the datetime information displayed by the placeholders by modifyi
 Placeholders may return the following error messages:
 - `"Error: wrong nickname?"` - When the specified player doesn't exist
 - `"Error: wrong top position?"` - When the specified leaderboard position is invalid
+  - A typical case occurs when the database has 10 players, but you attempt to access the 11th entry.
 - `"Error: last seen data missing"` - When last seen data is not available for the player
 - LuckPerms related errors such as `luckperms not loaded` and `luckperms retrieve unsuccessful`
 
