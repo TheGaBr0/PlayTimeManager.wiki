@@ -13,5 +13,6 @@ This wiki serves as a comprehensive guide to help you understand and make the mo
 ---
 ### Customizations
 - [Playtime custom formats](./playtime-formats)
+- [Stats GUI](./stats-gui)
 ---
 - [Common issues](./Issues)
