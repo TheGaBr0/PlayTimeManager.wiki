@@ -17,7 +17,7 @@ List of available commands:
 - [/playtimeattribute](#playtimeattribute)
 - [/playtimebackup](#playtimebackup)
 ---
-- [Permissions table](#Playtime Plugin Permissions Table)
+- [Permissions table](#Plugin-Permissions-Table)
 
 ## `/playtime`
 Shows your own playtime statistics.
@@ -279,7 +279,7 @@ Using `playtime.*` grants access to all playtime commands.
 
 
 
-# Playtime Plugin Permissions Table
+# Plugin Permissions Table
 
   
 
