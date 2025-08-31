@@ -6,6 +6,7 @@
 List of available commands:
 - [/playtime](#playtime) 
 - [/playtime \<playername\>](#playtime-playername)
+- [/playtimestats](#playtimestats)
 - [/playtimegoal](#playtimegoal)
 - [/playtimeaverage](#playtimeaverage)
 - [/playtimepercentage](#playtimepercentage-time)
@@ -94,20 +95,30 @@ Resets playtime data of players.
 
 **Important:** This action cannot be undone. 
 
-### `/playtime <playername> stats`
-Shows playtime stats of the specified player.
+
+## `/playtimestats`
+
+> The GUI used by this command can be completely customized and may require the understanding of **views**. Learn more [here](./stats-gui). 
+
+Shows registered stats of the sender in a customizable GUI.
+
+**Permission:** `playtime.stats`  
+**Default Access:** Enabled
+**Alias:** `/ptstats`
+
+Displays the player's own statistics through a customizable GUI interface with organized stat categories. This command uses the **owner view** configuration, providing full access to all personal statistics.
+
+### `/playtimestats <playername>`
+Shows registered stats of the specified player in a customizable GUI.
 
 **Permission:** `playtime.others.stats`  
 **Default Access:** Disabled
 
-This includes:
-- Playtime
-- Artificial playtime (modified with add/remove subcommands)
-- Join date
-- Last seen date
-- Time elapsed since last seen date
-- Goals achieved
-- Join streaks data
+Displays statistics for another player using the **player view** configuration, which shows publicly available statistics. If the executor has the `playtime.others.stats.staff` permission, a special **staff view** is displayed instead, providing enhanced statistical information and administrative details.
+
+**Display Format:**
+- **Player:** Customizable GUI interface with organized stat categories
+- **Console:** Text-based statistics output with detailed formatting
 
 ## `/playtimegoal`
 > For a tutorial on goals you can take a look [here](./Goals).
@@ -278,7 +289,10 @@ Using `playtime.*` grants access to all playtime commands.
 | `playtime.others` | `/playtime <playername>` (view other players' playtime) |
 | `playtime.others.modify` | `/playtime <playername> add <time>` <br> `/playtime <playername> remove <time>`<br> `/playtime <playername> reset [all|db|stats|joinstreak]`  <br>`/playtimejoinstreak set <playername> <value>` |
 | `playtime.others.modify.all` | All `/playtime.others.modify` commands with `*` wildcard (apply to all users) |
-| `playtime.others.stats` | `/playtime <playername> stats` (view detailed stats of other players) |
+|`playtime.others.attributes`| `/playtimeattribute <player> <attribute> [true\|false]` (manage players internal attributes of PlayTimeManager)|
+| `playtime.others.stats` | `/playtimestats <playername>` View another player's statistics (uses **player view** in GUI or formatted text output in console) |
+| `playtime.others.stats.staff` | `/playtimestats <playername>` View another player's statistics with enhanced details (uses **staff view** in GUI or detailed formatted text output in console) |
+| `playtime.stats` | `/playtimestats` View own statistics (uses **owner view** in GUI or formatted text output in console) |
 | `playtime.goal` | `/playtimegoal` (open goal management interface)<br> `/playtimegoal create <goalname>`<br> `/playtimegoal remove <goalname>`<br>`/playtimegoal rename <goalname> <newgoalname>` |
 | `playtime.average` | `/playtimeaverage` (view average playtime across all players) |
 | `playtime.percentage` | `/playtimepercentage <time>` (view statistics for players meeting specified playtime) |
@@ -289,7 +303,6 @@ Using `playtime.*` grants access to all playtime commands.
 | `playtime.joinstreak.claim.automatic` | Automatic reward claiming (no command needed - rewards are given automatically) |
 | `playtime.reload` | `/playtimereload` (reload configuration and goals) |
 | `playtime.backup` | `/playtimebackup` (trigger manual database backup) |
-|`playtime.others.attributes`| `/playtimeattribute <player> <attribute> [true\|false]` (manage players internal attributes of PlayTimeManager)|
 | `playtime.*` | **All playtime commands** (global permission for all functionality) |
 
   
