@@ -1,7 +1,7 @@
 
 # Playtime Commands Reference
 ## Quick Navigation
-- [📋 Permissions Table](#playtime-plugin-permissions-table)
+- [📋 Permissions Table](#plugin-permissions-table)
 
 List of available commands:
 - [/playtime](#playtime) 
@@ -17,7 +17,6 @@ List of available commands:
 - [/playtimeattribute](#playtimeattribute)
 - [/playtimebackup](#playtimebackup)
 ---
-- [Permissions table](#Plugin-Permissions-Table)
 
 ## `/playtime`
 Shows your own playtime statistics.
