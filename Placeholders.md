@@ -6,9 +6,13 @@
 | Placeholder | Description | Details
 |------------|-------------|-------------|
 | `%PTM_playtime%` | Displays the current player's total playtime | Playtime format [can be customized](#playtime-format)
+| `%PTM_afk_playtime%` | Displays the current player's afk playtime | Playtime format [can be customized](#playtime-format)
 | `%PTM_playtime_#%` | Displays the current player's total playtime (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
+| `%PTM_afk_playtime_#%` | Displays the current player's afk playtime (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
 | `%PTM_playtime_<nickname>%` | Displays the total playtime for a specific player | Playtime format [can be customized](#playtime-format)
+| `%PTM_afk_playtime_<nickname>%` | Displays the afk playtime for a specific player | Playtime format [can be customized](#playtime-format)
 | `%PTM_playtime_#_<nickname>%` | Displays the total playtime for a specific player  (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
+| `%PTM_afk_playtime_#_<nickname>%` | Displays the afk playtime for a specific player  (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
 
 #### First Join Information 
 | Placeholder | Description | Details | 
@@ -42,7 +46,9 @@
 | `%PTM_joinstreak%` | Displays the current player's absolute join streak | Learn about absolute join streaks [here](./Joinstreaks)|
 | `%PTM_joinstreak_<nickname>%` | Displays the absolute join streak for a specific player | Learn about absolute join streaks [here](./Joinstreaks) |
 
-### Playtime format
+# Configuration options and additional details
+
+### Playtime Format
 
 To apply a custom playtime format to any placeholder that displays formatted playtime, append "`:format-name`" to the end of the placeholder, where `format-name` matches your custom format file (without the `.yml` extension).
 
@@ -51,7 +57,19 @@ For more information on creating and using custom playtime formats, see the [Pla
 ### Datetime format
 You can format the datetime information displayed by the placeholders by modifying the field `datetime-format` in the main config file. 
 
-### Error Messages
+### AFK time calculations
+If the `ignore-afk-time` configuration option is set to true then AFK time will be excluded from total playtime calculations used throughout the plugin. This includes the 
+following placeholders:
+- `%PTM_playtime%`
+- `%PTM_playtime_#%`
+- `%PTM_playtime_<nickname>%`
+- `%PTM_playtime_#_<nickname>%`
+- `%PTM_playtime_top_<rank>%`
+- `%PTM_playtime_top_#_<rank>%`
+- `%PTM_playtime_top_#_<rank>%`
+- `%PTM_playtime_top_<rank>%`
+
+## Error Messages
 Placeholders may return the following error messages:
 - `"Error: wrong nickname?"` - When the specified player doesn't exist
 - `"Error: wrong top position?"` - When the specified leaderboard position is invalid
