@@ -42,7 +42,7 @@ Both are equivalent to using `%PLAYTIME:default%` or `%PTM_playtime:default%` re
 
 ### File Structure and Fields
 
-Custom formats are stored in the `Customization/PlaytimeFormats` directory. Each format is defined in its own file with a `.yml` extension.
+Custom formats are stored in the `Customizations/PlaytimeFormats` directory. Each format is defined in its own file with a `.yml` extension.
 
 Each format file contains the following configuration options:
 
