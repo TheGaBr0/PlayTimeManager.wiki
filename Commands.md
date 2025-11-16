@@ -133,6 +133,15 @@ Opens the goal management interface.
 **Permission:** `playtime.goal`  
 **Default Access:** Disabled
 
+### `/playtimegoal <goalname> checknow`
+Triggers a completion check of the target goal. This will also re-schedule the next check if it
+is a seconds based one. 
+
+**Example:**
+```bash
+/playtimegoal goal1 checknow
+```
+
 ### `/playtimegoal create <goalname>`
 Creates a new goal and sets it to inactive by default. 
 
@@ -303,5 +312,3 @@ Using `playtime.*` grants access to all playtime commands.
 | `playtime.reload` | `/playtimereload` (reload configuration and goals) |
 | `playtime.backup` | `/playtimebackup` (trigger manual database backup) |
 | `playtime.*` | **All playtime commands** (global permission for all functionality) |
-
-  
