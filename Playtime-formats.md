@@ -71,6 +71,24 @@ The `formatting` field defines how the time components are arranged and displaye
 formatting: "%y%{years}, %d%{days}, %h%{hours}, %m%{minutes}, %s%{seconds}"
 ```
 
+**Time Redistribution**
+
+The `distribute-removed-time` field controls how omitted time units are handled:
+
+```yaml
+distribute-removed-time: false
+```
+
+This setting determines whether time from units not included in your formatting string gets redistributed:
+
+- **`true`**: Omitted larger time units are converted and added to the next smallest displayed unit
+  - Example: With `1d 12h 1m` and formatting `"%h%{hours}, %m%{minutes}"` → displays `"36h, 1m"`
+  - The 1 day is converted to 24 hours and added to the existing 12 hours (24 + 12 = 36)
+
+- **`false`**: Omitted time units are simply hidden without redistribution
+  - Example: With `1d 12h 1m` and formatting `"%h%{hours}, %m%{minutes}"` → displays `"12h, 1m"`
+  - The 1 day is completely hidden, only the original 12 hours are shown
+
 ## 🔤 Formatting System
 
 ### Time Value Placeholders
