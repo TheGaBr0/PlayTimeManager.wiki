@@ -238,6 +238,9 @@ In the **Rewards** section:
 - **Message**: Add `&6Congratulations! You are now a server Veteran!`
 - **Sound**: Select `ENTITY_PLAYER_LEVELUP` (that's actually the default sound)
 
+### Step 4: Set a completion check schedule
+Click on the compass and input `900`: this will make the goal check for its completion each 15 minutes. 
+
 ### Step 4: Activate
 Make sure the goal is activated in the main goal settings (look for the red/green concrete button).
 
