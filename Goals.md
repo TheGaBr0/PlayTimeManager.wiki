@@ -17,7 +17,8 @@ Welcome to the PlayTimeManager **Goal System**! This guide walks you through cre
 ## 📘 What Are Playtime Goals?
 
 Playtime goals are milestones based on **configurable requirements**. When a player meets all configured requirements, the plugin **automatically executes all configured rewards**.
-Goals aren't currenlty **repeatable**, this means that, once a player completes a goal, it can't complete it again. 
+
+Goals can be configured **as repeatable** or one-time. Repeatable goals allow players to complete the same goal multiple times, while one-time goals can only be completed once per player.
 
 Requirements can include:
 
@@ -61,14 +62,63 @@ To create a new goal:
 1. Open the goal management GUI with `/playtimegoal` 
 2. Click the **"Create New Goal"** button
 3. Follow the chat prompts to enter the goal name
-> ⚠️ If this doesn't work due to incompatibilities, use `/playtimegoal create` command. 
-4. Configure requirements and rewards through the goal settings GUI
+> ⚠️ If the chat input doesn’t work due to compatibility issues, use the /playtimegoal create    command instead. <br>
+> In this case, you’ll need to manually edit the goal’s settings in its corresponding YAML configuration file.
+1. Configure requirements and rewards through the goal settings GUI
 
 ---
 
 ## ⚙️ Goal Settings
 
-Each goal has two main configuration sections accessible through the goal settings GUI:
+Each goal has differebt configuration sections accessible through the goal settings GUI:
+
+### ⏱️ Completion check Section
+
+Each goal has its own individual check rate that can be configured through the goal settings GUI. 
+
+The completion check time rate can be configured in two formats:
+
+**FORMAT 1 - SECONDS (Simple Number)**
+
+This format requires entering a number representing seconds (e.g., 900 for 15 minutes), the check starts counting immediately after server reload/restart, subsequent checks occur every X seconds from the first check.
+
+```yaml
+check-time-interval: '900' #will execute each 900 seconds after server startup
+```
+
+With this format, `check-time-timezone` field will be ignored.
+
+**FORMAT 2 - CRON EXPRESSION (Scheduled Times)**
+
+This format requires entering a cron schedule with the format: 
+
+```bash
+<seconds> <minute> <hour> <day-of-month> <month> <day-of-week>
+```
+
+Checks will then occur at fixed times regardless of server restarts. 
+
+I suggest using this website: https://www.freeformatter.com/cron-expression-generator-quartz.html or ChatGPT for generating such schedules (use the keyword '*quartz cron format*').
+
+Examples:
+
+```yaml
+check-time-interval: '0 */15 * * * ?' #will execute every 15 minutes at fixed times 
+
+check-time-interval: '0 0 0 * * ?' #will execute daily at midnight (00:00)
+
+check-time-interval: '0 0 0 ? * MON' #will execute weekly on Monday at midnight
+
+check-time-interval: '0 0 0 1 * ?' #will execute monthly on the 1st at midnight
+```
+
+In case of this format, the `check-time-timezone` field will be used to determine whether to use server timezone or UTC for cron scheduling:
+
+```yaml
+check-time-timezone: server #(default)
+#or
+check-time-timezone: utc
+```
 
 ### 📋 Requirements Section
 
@@ -122,7 +172,51 @@ Configure what happens when a player completes the goal:
 - 💬 **Messages**: Send custom messages to the player
 - 🔊 **Sounds**: Play sounds for the player
 
----
+
+### 📦 Offline Rewards
+
+Control how rewards are handled for offline players:
+```yaml
+offline-rewards: true
+```
+If `true`,Players who are offline when completing the goal will receive rewards when they next log in.
+
+> ⚠️ Important Limitation:
+> 
+> Currently, for performance reasons, only players who were online during the last completion check interval are eligible for offline rewards.
+For example, if the goal is checked daily and a player does not join within that day, they will not receive the reward even if offline-rewards is enabled.
+
+### 🔄 Activation & Repeatability
+
+Each goal can be toggled on or off, and configured to be repeatable or one-time.
+
+```yaml
+active: true #Determines whether this goal is enabled and tracked by the plugin.
+```
+
+```yaml
+repeatable: false #Determines if a goal can be completed multiple times by the same player.
+```
+
+### 🎨 Customizations
+You can customize sounds and messages shown when a player completes a goal.
+
+```yaml
+goal-sound: ENTITY_PLAYER_LEVELUP
+```
+
+```yaml
+goal-message: "&6Congratulations %PLAYER_NAME%! You completed %GOAL_NAME%!"
+```
+
+Available placeholders for message:
+
+- `%PLAYER_NAME%` → Player’s name
+
+- `%GOAL_NAME%` → Goal name
+
+- `%TIME_REQUIRED%` → Time required to complete the goal
+
 
 ## 🧪 Example: Veteran Goal
 
@@ -151,7 +245,13 @@ Make sure the goal is activated in the main goal settings (look for the red/gree
 
 ## 🧪 Example: Top Player Goal
 
-Create a goal that only the #1 playtime player can achieve:
+Awarded exclusively to the player with the highest total playtime at the start of each week.
+
+### Completion check: `0 0 0 ? * MON`
+
+### Repeatable: `true`
+
+### Offline rewards: `true`
 
 ### Requirements:
 - **Placeholder Condition**: `%PTM_nickname_top_1% == PLAYER_NAME`
@@ -160,33 +260,6 @@ Create a goal that only the #1 playtime player can achieve:
 - **Command**: `/broadcast PLAYER_NAME is our playtime champion!`
 - **Message**: `&6&lYou are the ultimate playtime champion!`
 
-This goal will automatically be achieved by whoever is currently #1 on the playtime leaderboard.
-
----
-
-
-## ⚙️ Plugin Settings
-
-Located in the config file, these options control the performance and debug behavior of the goal system.
-
-### ⏱️ `goal-check-rate`
-
-```yaml
-goal-check-rate: 900
-```
-
-- Sets how often (in **seconds**) the plugin checks online players for completed goals.  
-- **Default is 900 seconds** (15 minutes).  
-- Lowering this value increases responsiveness but **can cause lag** on large servers.
-
-### 🔍 `goal-check-verbose`
-
-```yaml
-goal-check-verbose: true
-```
-
-- Enables or disables **debug logging** in the console.  
-- Useful for monitoring goal checks and troubleshooting.  
-- Recommended: `true` for testing, `false` in production.
+Every Monday at midnight, the system checks who holds the #1 position on the playtime leaderboard. The top player will receive the reward even if they're offline at the time, as long as they joined the server at least once during the week.
 
 ---
