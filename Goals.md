@@ -70,7 +70,7 @@ To create a new goal:
 
 ## ⚙️ Goal Settings
 
-Each goal has differebt configuration sections accessible through the goal settings GUI:
+Each goal has different configuration sections accessible through the goal settings GUI:
 
 ### ⏱️ Completion check Section
 
