@@ -16,6 +16,7 @@ List of available commands:
 - [/playtimereload](#playtimereload)
 - [/playtimeattribute](#playtimeattribute)
 - [/playtimebackup](#playtimebackup)
+- [/playtimemigration](#playtimemigration)
 ---
 
 ## `/playtime`
@@ -278,6 +279,28 @@ Triggers a  manual database backup.
 **Permission:** `playtime.backup`  
 **Default Access:** Disabled <br>
 **Alias:** `/ptbkp`
+
+## `/playtimemigration <start|cancel|status> [dbtype]`
+Manages database migration operations.
+
+> ⚠️ **Console Only:** This command can only be executed from the server console for security reasons.
+
+**Important Notes:**
+- Migration occurs on the next server reload/restart
+- Make sure that target's data is correctly set in `config.yml` before restarting (e.g. username, password, etc...)
+- A backup is automatically created before migration starts
+- Existing PlayTimeManager tables in the target database (if any) are dropped
+
+**Subcommands:**
+- `start <dbtype>` - Schedules a database migration to the specified type (mysql, mariadb, postgresql, sqlite)
+- `cancel` - Cancels a pending database migration
+- `status` - Displays current database type and any pending migration status
+
+**Available Database Types:**
+- `mysql`
+- `mariadb`
+- `postgresql`
+- `sqlite`
 
 ## Global Permission
 Using `playtime.*` grants access to all playtime commands.
