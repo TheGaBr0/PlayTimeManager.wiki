@@ -14,9 +14,9 @@ List of available commands:
 - [/playtimejoinstreak](#playtimejoinstreak)
 - [/claimrewards](#claimrewards)
 - [/playtimereload](#playtimereload)
-- [/playtimeattribute](#playtimeattribute)
+- [/playtimeattribute](#playtimeattribute-playername-attribute-truefalse)
 - [/playtimebackup](#playtimebackup)
-- [/playtimemigration](#playtimemigration)
+- [/playtimemigration](#playtimemigration-startcancelstatus-dbtype)
 ---
 
 ## `/playtime`
