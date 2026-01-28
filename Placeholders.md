@@ -7,12 +7,12 @@
 |------------|-------------|-------------|
 | `%PTM_playtime%` | Displays the current player's total playtime | Playtime format [can be customized](#playtime-format)
 | `%PTM_afk_playtime%` | Displays the current player's afk playtime | Playtime format [can be customized](#playtime-format)
-| `%PTM_playtime_#%` | Displays the current player's total playtime (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
-| `%PTM_afk_playtime_#%` | Displays the current player's afk playtime (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
+| `%PTM_playtime_#%` | Displays the current player's total playtime converted to the specified time unit | [Available time units](#available-time-units)
+| `%PTM_afk_playtime_#%` | Displays the current player's afk playtime converted to the specified time unit | [Available time units](#available-time-units)
 | `%PTM_playtime_<nickname>%` | Displays the total playtime for a specific player | Playtime format [can be customized](#playtime-format)
 | `%PTM_afk_playtime_<nickname>%` | Displays the afk playtime for a specific player | Playtime format [can be customized](#playtime-format)
-| `%PTM_playtime_#_<nickname>%` | Displays the total playtime for a specific player  (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
-| `%PTM_afk_playtime_#_<nickname>%` | Displays the afk playtime for a specific player  (in specified time unit) | Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years)
+| `%PTM_playtime_#_<nickname>%` | Displays total playtime for a specific player converted to the specified time unit | [Available time units](#available-time-units)
+| `%PTM_afk_playtime_#_<nickname>%` | Displays the afk playtime for a specific player converted to the specified time unit | [Available time units](#available-time-units)
 
 #### First Join Information 
 | Placeholder | Description | Details | 
@@ -25,17 +25,17 @@
 |------------|-------------|-------------|
 | `%PTM_lastseen_<nickname>%` | Displays the last seen date for a specific player | Datetime format [can be customized](#datetime-format)<br>|
 | `%PTM_lastseen_elapsed_<nickname>%` | Displays the elapsed time since a specific player was last seen | Playtime format [can be customized](#playtime-format) |
-| `%PTM_lastseen_elapsed_#_<nickname>%` | Displays the elapsed time in a specific time unit since a player was last seen | - Available time units (`#`): seconds (s), minutes (m), hours (h), days (d), years (y) |
+| `%PTM_lastseen_elapsed_#_<nickname>%` | Displays the elapsed time since last seen date of a specific player converted to the specified time unit | [Available time units](#available-time-units)
 
 #### Leaderboard Placeholders
 | Placeholder | Description | Details |
 |------------|-------------|-------------|
 | `%PTM_playtime_top_<rank>%` | Displays the total playtime for the player ranked `<rank>` on the leaderboard | - Playtime format [can be customized](#playtime-format) <br> - Maximum value for `<rank>` is 100 |
-| `%PTM_playtime_top_#_<rank>%` | Displays the total playtime (in specified time unit) for the player ranked `<rank>` on the playtime leaderboard | - Maximum value for `<rank>` is 100<br>- Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years) |
+| `%PTM_playtime_top_#_<rank>%` | Displays the total playtime (in specified time unit) for the player ranked `<rank>` on the playtime leaderboard | - Maximum value for `<rank>` is 100<br>- [Available time units](#available-time-units) |
 | `%PTM_nickname_top_<rank>%` | Displays the username for the player ranked `<rank>` on the leaderboard | Maximum value for `<rank>` is 100 |
 | `%PTM_lastseen_top_<rank>%` | Displays the last seen date for the player ranked `<rank>` on the leaderboard | - Maximum value for `<rank>` is 100 <br> -  Datetime format [can be customized](#datetime-format)|
 | `%PTM_lastseen_elapsed_top_<rank>%` | Displays the elapsed time since the player ranked `<rank>` was last seen on the server | - Playtime format [can be customized](#playtime-format) <br> - Maximum value for `<rank>` is 100 |
-| `%PTM_lastseen_elapsed_top_#_<rank>%` | Displays the elapsed time (in specified time unit) since the player ranked `<rank>` was last seen on the server | - Maximum value for `<rank>` is 100<br>- Available time units (`#`): s (seconds), m (minutes), h (hours), d (days), y (years) |
+| `%PTM_lastseen_elapsed_top_#_<rank>%` | Displays the elapsed time (in specified time unit) since the player ranked `<rank>` was last seen on the server | - Maximum value for `<rank>` is 100<br>- [Available time units](#available-time-units) |
 | `%PTM_lp_prefix_top_<rank>%` | Displays the LuckPerms prefix for the player ranked `<rank>` on the leaderboard | - Maximum value for `<rank>` is 100<br>- Requires LuckPerms plugin to be installed and enabled |
 |  `%PTM_rank%`  | Displays the current player's leaderboard position | If player is not on leaderboard, shows customizable message from `placeholder.not-in-leaderboard-message` config field | 
 |  `%PTM_rank_<nickname>%`  | Displays the leaderboard position for a specific player | If player is not on leaderboard, shows customizable message from `placeholder.not-in-leaderboard-message` config field |
@@ -68,6 +68,17 @@ following placeholders:
 - `%PTM_playtime_top_#_<rank>%`
 - `%PTM_playtime_top_#_<rank>%`
 - `%PTM_playtime_top_<rank>%`
+
+### Available time units
+You can replace `#` in placeholders with one of the following options:
+- `s` -> seconds
+- `m` -> minutes
+- `h` -> hours
+- `d` -> days
+- `w` -> weeks
+- `mo` -> months (by default a month is equal to 30 days, you can configure this option in `config.yml`)
+- `y` -> years
+- `mc` -> minecraft days (a day in minecraft is equal to 20 minutes of playtime)
 
 ## Error Messages
 Placeholders may return the following error messages:
