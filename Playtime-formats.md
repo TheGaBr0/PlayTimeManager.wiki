@@ -44,6 +44,8 @@ Both are equivalent to using `%PLAYTIME:default%` or `%PTM_playtime:default%` re
 
 Custom formats are stored in the `Customizations/PlaytimeFormats` directory. Each format is defined in its own file with a `.yml` extension.
 
+> **⚠️ Important:** Do not modify `default.yml` directly! This file is automatically overwritten by the plugin on reload, and any changes will be lost. To create a custom format, copy `default.yml` to a new file with a different name (e.g., `custom.yml`, `short.yml`, etc.) and make your modifications there.
+
 Each format file contains the following configuration options:
 
 **Time Unit Labels**
@@ -53,6 +55,10 @@ Define both singular and plural forms for each time unit:
 ```yaml
 years-singular: "year"
 years-plural: "years"
+months-singular: "month"
+months-plural: "months"
+weeks-singular: "week"
+weeks-plural: "weeks"
 days-singular: "day"
 days-plural: "days"
 hours-singular: "hour"
@@ -73,10 +79,10 @@ formatting: "%y%{years}, %d%{days}, %h%{hours}, %m%{minutes}, %s%{seconds}"
 
 **Time Redistribution**
 
-The `distribute-removed-time` field controls how omitted time units are handled:
+The `distribute-removed-time` field controls how omitted time units are handled (enabled by default):
 
 ```yaml
-distribute-removed-time: false
+distribute-removed-time: true
 ```
 
 This setting determines whether time from units not included in your formatting string gets redistributed:
@@ -96,6 +102,8 @@ This setting determines whether time from units not included in your formatting 
 Use these fixed placeholders to insert time values (these cannot be modified and are managed by the plugin):
 
 - `%y%` - Years value
+- `%mo%` - Months value
+- `%w%` - Weeks value
 - `%d%` - Days value
 - `%h%` - Hours value
 - `%m%` - Minutes value
@@ -106,6 +114,8 @@ Use these fixed placeholders to insert time values (these cannot be modified and
 Use these placeholders to insert the appropriate unit labels:
 
 - `{years}` - Years unit label 
+- `{months}` - Months unit label
+- `{weeks}` - Weeks unit label 
 - `{days}` - Days unit label
 - `{hours}` - Hours unit label
 - `{minutes}` - Minutes unit label
