@@ -5,18 +5,30 @@
 mvn clean package
 ```
 
+The compiled JAR will be located in:
+
+```bash
+target/PlayTimeManager-<version>.jar
+```
+
 ### Building with JetsAntiAFKPro support
 JetsAntiAFKPro is a paid plugin and cannot be distributed with this project.
-If you want to compile with JetsAntiAFKPro AFK detection support:
+If you want to compile PlayTimeManager with JetsAntiAFKPro AFK detection support, follow these steps:
 
 1. Purchase and obtain `JetsAntiAFKPro.jar`
-2. Install it into the local Maven repository:
+2. Move into the PlayTimeManager folder you cloned
+3. Install it into the local Maven repository:
 ```bash
-mvn install:install-file -Dfile=<path/to/JetsAntiAFKPro.jar> -DgroupId=jetsantiafk -DartifactId=jetsantiafk -Dversion=<latest-jetsantiafkpro-version> -Dpackaging=jar -DlocalRepositoryPath=local-repo
+mvn install:install-file ^
+  -Dfile="C:\path\to\JetsAntiAFKPro.jar" ^
+  -DgroupId=jetsantiafk ^
+  -DartifactId=jetsantiafk ^
+  -Dversion=3.8.8 ^
+  -Dpackaging=jar
 ```
-> replace `<path/to/JetsAntiAFKPro.jar>` and `<latest-jetsantiafkpro-version>` accordingly.
+> replace `<path/to/JetsAntiAFKPro.jar>` accordingly.
 
-3. Build with the profile:
+4. Build with the profile:
 ```bash
 mvn clean package -P jetsantiafk
 ```
