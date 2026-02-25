@@ -1,6 +1,13 @@
 # Building from Source
 
 ### Standard build
+
+1. Clone this repository
+```bash
+git clone https://github.com/youruser/PlayTimeManager.git
+cd PlayTimeManager
+```
+2. Build
 ```bash
 mvn clean package
 ```
@@ -16,8 +23,12 @@ JetsAntiAFKPro is a paid plugin and cannot be distributed with this project.
 If you want to compile PlayTimeManager with JetsAntiAFKPro AFK detection support, follow these steps:
 
 1. Purchase and obtain `JetsAntiAFKPro.jar`
-2. Move into the PlayTimeManager folder you cloned
-3. Install it into the local Maven repository:
+2. Clone this repository:
+```bash
+git clone https://github.com/youruser/PlayTimeManager.git
+cd PlayTimeManager
+```
+3. Install JetsAntiAFKPro into the local Maven repository:
 ```bash
 mvn install:install-file ^
   -Dfile="C:\path\to\JetsAntiAFKPro.jar" ^
