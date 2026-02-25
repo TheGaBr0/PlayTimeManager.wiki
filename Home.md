@@ -16,3 +16,4 @@ This wiki serves as a comprehensive guide to help you understand and make the mo
 - [Stats GUI](./stats-gui)
 ---
 - [Common issues](./Issues)
+- [Building from source](./Building-from-source)
