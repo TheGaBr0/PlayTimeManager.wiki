@@ -18,6 +18,7 @@ The compiled JAR will be located in:
 target/PlayTimeManager-<version>.jar
 ```
 
+
 ### Building with JetsAntiAFKPro support
 JetsAntiAFKPro is a paid plugin and cannot be distributed with this project.
 If you want to compile PlayTimeManager with JetsAntiAFKPro AFK detection support, follow these steps:
@@ -43,6 +44,13 @@ mvn install:install-file ^
 ```bash
 mvn clean package -P jetsantiafk
 ```
+
+The compiled JAR will be located in:
+
+```bash
+target/PlayTimeManager-<version>.jar
+```
+
 
 > Note: The pre-built releases available on SpigotMC/Modrinth already include
 > JetsAntiAFKPro support. You only need to follow the steps above if you are
