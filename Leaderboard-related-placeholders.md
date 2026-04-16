@@ -1,5 +1,3 @@
-# Leaderboard Placeholders
-
 ## Placeholders
 
 | Placeholder | Description | Details |
