@@ -1,3 +1,5 @@
+#### Go back to [Placeholders index](./placeholders)
+
 ## Placeholders
 
 | Placeholder | Description | Details |
