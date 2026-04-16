@@ -1,4 +1,4 @@
-# Join Streak Placeholders
+#### Go back to [Placeholders index](./placeholders)
 
 ## Placeholders
 
