@@ -1,4 +1,4 @@
-# Goal Placeholders
+#### Go back to [Placeholders index](./placeholders)
 
 ## Placeholders
 
