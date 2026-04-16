@@ -12,7 +12,7 @@ PlaytimeManager exposes placeholders through [PlaceholderAPI](https://www.spigot
 | [Player Info](./placeholders-player-info) | First join date and last seen data for the current player or by nickname |
 | [Leaderboard](./placeholders-leaderboard) | Playtime, username, last seen, and LuckPerms prefix for players ranked by playtime; also exposes the current player's rank |
 | [Join Streaks](./placeholders-join-streaks) | Absolute and relative join streaks, plus streak reward state and metadata |
-| [Goals](./placeholders-goals) | Goal completion count and per-goal completion status for the current player or by nickname |
+| [Goals](./Goals-related-placeholders) | Goal completion count and per-goal completion status for the current player or by nickname |
 
 ---
 
