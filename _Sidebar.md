@@ -1,8 +1,8 @@
-## 🕒 PlayTimeManager
+## PlayTimeManager Wiki
 
 ---
 
-### 🚀 Getting Started
+### Getting Started
 - [Home](Home)
 - [Building from source](Building-from-source)
 
@@ -15,7 +15,7 @@
 
 ---
 
-### 🔣 Placeholders
+### Placeholders
 - [Overview](Placeholders)
     - [Player info](Player-info-related-placeholders)
     - [Playtime](Playtime-related-placeholders)
@@ -25,11 +25,11 @@
 
 ---
 
-### 🎨 Customization
+### Customization
 - [Playtime formats](Playtime-formats)
 - [Stats GUI](Stats-GUI)
 
 ---
 
-### ❗ Help
+### Help
 - [Common issues](Issues)
