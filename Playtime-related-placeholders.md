@@ -7,7 +7,7 @@
 | Placeholder | Description | Details |
 |------------|-------------|---------|
 | `%PTM_playtime%` | Displays the current player's total playtime | Playtime format [can be customized](./configuration#playtime-format) |
-| `%PTM_afk_playtime%` | Displays the current player's AFK playtime | Playtime format [can be customized](./configuration#playtime-format) |
+| `%PTM_afk_playtime%` | Displays the current player's AFK playtime | Playtime format [can be customized](./playtime-formats) |
 | `%PTM_playtime_#%` | Displays the current player's total playtime converted to a specific time unit | Replace `#` with one of the [available time units](#available-time-units) |
 | `%PTM_afk_playtime_#%` | Displays the current player's AFK playtime converted to a specific time unit | Replace `#` with one of the [available time units](#available-time-units) |
  
