@@ -8,8 +8,8 @@
 |------------|-------------|---------|
 | `%PTM_playtime%` | Displays the current player's total playtime | Playtime format [can be customized](./playtime-formats) |
 | `%PTM_afk_playtime%` | Displays the current player's AFK playtime | Playtime format [can be customized](./playtime-formats) |
-| `%PTM_playtime_#%` | Displays the current player's total playtime converted to a specific time unit | Replace `#` with one of the [available time units](#available-time-units) |
-| `%PTM_afk_playtime_#%` | Displays the current player's AFK playtime converted to a specific time unit | Replace `#` with one of the [available time units](#available-time-units) |
+| `%PTM_playtime_#%` | Displays the current player's total playtime converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
+| `%PTM_afk_playtime_#%` | Displays the current player's AFK playtime converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
  
 ### Specific player
  
@@ -17,8 +17,8 @@
 |------------|-------------|---------|
 | `%PTM_playtime_<nickname>%` | Displays the total playtime for a specific player | Playtime format [can be customized](./playtime-formats) |
 | `%PTM_afk_playtime_<nickname>%` | Displays the AFK playtime for a specific player | Playtime format [can be customized](./playtime-formats) |
-| `%PTM_playtime_#_<nickname>%` | Displays the total playtime for a specific player converted to a specific time unit | Replace `#` with one of the [available time units](#available-time-units) |
-| `%PTM_afk_playtime_#_<nickname>%` | Displays the AFK playtime for a specific player converted to a specific time unit | Replace `#` with one of the [available time units](#available-time-units) |
+| `%PTM_playtime_#_<nickname>%` | Displays the total playtime for a specific player converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
+| `%PTM_afk_playtime_#_<nickname>%` | Displays the AFK playtime for a specific player converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
 
 ---
 
@@ -32,23 +32,6 @@ If the `ignore-afk-time` configuration option is set to `true`, AFK time will be
 - `%PTM_playtime_#_<nickname>%`
 - `%PTM_playtime_top_<rank>%`
 - `%PTM_playtime_top_#_<rank>%`
-
----
-
-## Available time units
-
-Replace `#` in any placeholder with one of the following:
-
-| Unit | Description |
-|------|-------------|
-| `s` | Seconds |
-| `m` | Minutes |
-| `h` | Hours |
-| `d` | Days |
-| `w` | Weeks |
-| `mo` | Months (default: 30 days — configurable in `config.yml`) |
-| `y` | Years |
-| `mc` | Minecraft days (1 Minecraft day = 20 minutes of playtime) |
 
 ---
 
