@@ -4,12 +4,12 @@
 
 | Placeholder | Description | Details |
 |------------|-------------|---------|
-| `%PTM_playtime_top_<rank>%` | Displays the total playtime for the player at `<rank>` on the leaderboard | Playtime format [can be customized](./configuration#playtime-format) |
-| `%PTM_playtime_top_#_<rank>%` | Displays the total playtime (in specified time unit) for the player at `<rank>` | Replace `#` with one of the [available time units](./placeholders-playtime#available-time-units) |
+| `%PTM_playtime_top_<rank>%` | Displays the total playtime for the player at `<rank>` on the leaderboard | Playtime format [can be customized](./#playtime-formats) |
+| `%PTM_playtime_top_#_<rank>%` | Displays the total playtime (in specified time unit) for the player at `<rank>` | Replace `#` with one of the [available time units](./placeholders#available-time-units) |
 | `%PTM_nickname_top_<rank>%` | Displays the username for the player at `<rank>` | |
-| `%PTM_lastseen_top_<rank>%` | Displays the last seen date for the player at `<rank>` | Datetime format [can be customized](./configuration#datetime-format) |
-| `%PTM_lastseen_elapsed_top_<rank>%` | Displays the elapsed time since the player at `<rank>` was last seen | Playtime format [can be customized](./configuration#playtime-format) |
-| `%PTM_lastseen_elapsed_top_#_<rank>%` | Displays the elapsed time (in specified time unit) since the player at `<rank>` was last seen | Replace `#` with one of the [available time units](./placeholders-playtime#available-time-units) |
+| `%PTM_lastseen_top_<rank>%` | Displays the last seen date for the player at `<rank>` | Datetime format [can be customized](./placeholders#datetime-format) |
+| `%PTM_lastseen_elapsed_top_<rank>%` | Displays the elapsed time since the player at `<rank>` was last seen | Playtime format [can be customized](./playtime-formats) |
+| `%PTM_lastseen_elapsed_top_#_<rank>%` | Displays the elapsed time (in specified time unit) since the player at `<rank>` was last seen | Replace `#` with one of the [available time units](./placeholders#available-time-units) |
 | `%PTM_lp_prefix_top_<rank>%` | Displays the LuckPerms prefix for the player at `<rank>` | Requires LuckPerms to be installed and enabled |
 | `%PTM_rank%` | Displays the current player's leaderboard position | Shows the configured `placeholders.not-in-leaderboard-message` value if the player is not ranked |
 | `%PTM_rank_<nickname>%` | Displays the leaderboard position for a specific player | Shows the configured `placeholders.not-in-leaderboard-message` value if the player is not ranked |
