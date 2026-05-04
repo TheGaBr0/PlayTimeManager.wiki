@@ -12,7 +12,7 @@
 | Placeholder | Description | Details |
 |------------|-------------|---------|
 | `%PTM_lastseen_<nickname>%` | Displays the last seen date for a specific player | Datetime format [can be customized](./configuration#datetime-format) |
-| `%PTM_lastseen_elapsed_<nickname>%` | Displays the elapsed time since a specific player was last seen | Playtime format [can be customized](./configuration#playtime-format) |
+| `%PTM_lastseen_elapsed_<nickname>%` | Displays the elapsed time since a specific player was last seen | Playtime format [can be customized](./playtime-formats) |
 | `%PTM_lastseen_elapsed_#_<nickname>%` | Displays the elapsed time since last seen, converted to a specific time unit | Replace `#` with one of the [available time units](./placeholders-playtime#available-time-units) |
 
 ---
