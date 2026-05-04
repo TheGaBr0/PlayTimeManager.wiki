@@ -24,14 +24,14 @@ You can format the datetime information displayed by the placeholders by modifyi
 
 You can replace `#` in placeholders with one of the following options:
 
-`s` -> seconds
-`m` -> minutes
-`h` -> hours
-`d` -> days
-`w` -> weeks
-`mo` -> months (by default a month is equal to 30 days, you can configure this option in config.yml)
-`y` -> years
-`mc` -> minecraft days (a day in minecraft is equal to 20 minutes of playtime)
+- `s` -> seconds
+- `m` -> minutes
+- `h` -> hours
+- `d` -> days
+- `w` -> weeks
+- `mo` -> months (by default a month is equal to 30 days, you can configure this option in config.yml)
+- `y` -> years
+- `mc` -> minecraft days (a day in minecraft is equal to 20 minutes of playtime)
 
 ## Error messages
 
