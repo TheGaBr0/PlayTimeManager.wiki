@@ -18,7 +18,7 @@ PlaytimeManager exposes placeholders through [PlaceholderAPI](https://www.spigot
 
 ## Datetime format
 
-You can format the datetime information displayed by the placeholders by modifying the field datetime-format in the main config file.
+You can format the datetime information displayed by the placeholders by modifying the field datetime-format in the main `config.yml` file.
 
 ## Available time units
 
@@ -29,7 +29,7 @@ You can replace `#` in placeholders with one of the following options:
 - `h` -> hours
 - `d` -> days
 - `w` -> weeks
-- `mo` -> months (by default a month is equal to 30 days, you can configure this option in config.yml)
+- `mo` -> months (by default a month is equal to 30 days, you can configure this option in `config.yml`)
 - `y` -> years
 - `mc` -> minecraft days (a day in minecraft is equal to 20 minutes of playtime)
 
