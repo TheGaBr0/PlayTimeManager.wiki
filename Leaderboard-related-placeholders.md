@@ -4,7 +4,7 @@
 
 | Placeholder | Description | Details |
 |------------|-------------|---------|
-| `%PTM_playtime_top_<rank>%` | Displays the total playtime for the player at `<rank>` on the leaderboard | Playtime format [can be customized](./#playtime-formats) |
+| `%PTM_playtime_top_<rank>%` | Displays the total playtime for the player at `<rank>` on the leaderboard | Playtime format [can be customized](./playtime-formats) |
 | `%PTM_playtime_top_#_<rank>%` | Displays the total playtime (in specified time unit) for the player at `<rank>` | Replace `#` with one of the [available time units](./placeholders#available-time-units) |
 | `%PTM_nickname_top_<rank>%` | Displays the username for the player at `<rank>` | |
 | `%PTM_lastseen_top_<rank>%` | Displays the last seen date for the player at `<rank>` | Datetime format [can be customized](./placeholders#datetime-format) |
