@@ -334,4 +334,4 @@ Using `playtime.*` grants access to all playtime commands.
 | `playtime.joinstreak.claim.automatic` | Automatic reward claiming (no command needed - rewards are given automatically) |
 | `playtime.reload` | `/playtimereload` (reload configuration and goals) |
 | `playtime.backup` | `/playtimebackup` (trigger manual database backup) |
-| `playtime.*` | **All playtime commands** (global permission for all functionality) |
+| `playtime.*` | **All playtime commands** (global permission for all functionalities) |
