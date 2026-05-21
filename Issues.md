@@ -27,4 +27,4 @@ This issue is caused by external plugins that intercept and control chat message
 - Use `/playtimereload` to apply changes after editing files
 
 ### **Known Problematic Plugins**
-Currently this issue has been confirmed with **VentureChat** and **SupremeChat**, but there are likely other plugins that cause the same problem.
+Currently this issue has been confirmed with **VentureChat**, **AdvancedChat** and **SupremeChat**, but there are likely other plugins that cause the same problem.
