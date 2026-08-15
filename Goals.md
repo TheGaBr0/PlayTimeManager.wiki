@@ -35,8 +35,6 @@ Rewards can include:
 
 Everything can be configured **visually through the in-game GUI**, making it user-friendly and efficient.
 
-⚠️ **WARNING:**  
-The goal management GUI (called via `/playtimegoal`) is intended **for server administrators only**. Grant the `playtime.goal` permission **with caution**, as users with access can create, modify, or delete goals and rewards.
 
 ---
 
