@@ -184,6 +184,22 @@ If `true`,Players who are offline when completing the goal will receive rewards 
 > Currently, for performance reasons, only players who were online during the last completion check interval are eligible for offline rewards.
 For example, if the goal is checked daily and a player does not join within that day, they will not receive the reward even if offline-rewards is enabled.
 
+### 🧍 Per-Player Check
+
+By default, a goal runs a single shared completion check for all online players at once, on the schedule set in the Completion Check section. You can instead give each player their own individual check timer:
+
+```yaml
+per-player-check: true
+```
+
+If `true`, instead of one check running for everyone at the same time, each player gets their own check task using the same `check-time-interval`, starting when they join and stopping when they leave. This spreads the check load out over time instead of checking every online player at the same instant.
+
+> ⚠️ Important Limitation:
+>
+> `offline-rewards` has no effect while per-player check is enabled, since a player's check task only exists while they are online — there's no shared "last check window" to catch players who joined and left while offline.
+
+This can also be toggled from the goal settings GUI (look for the "Per-Player" button).
+
 ### 🔄 Activation & Repeatability
 
 Each goal can be toggled on or off, and configured to be repeatable or one-time.
@@ -216,51 +232,88 @@ Available placeholders for message:
 - `%TIME_REQUIRED%` → Time required to complete the goal
 
 
-## 🧪 Example: Veteran Goal
+## 🧪 Examples
 
-Let's create a goal that rewards loyal players who have been in the "member" group and played for 40 days:
+Rather than walking through every GUI click, here's what each goal's `.yml` file looks like once configured — build it with `/playtimegoal` → **Create New Goal**, then match these values in the settings GUI (or edit the file directly and reload).
 
-### Step 1: Create the Goal
-1. Use `/playtimegoal` and click "Create New Goal"
-2. Enter "veteran" as the goal name when prompted
+### Veteran Goal
 
-### Step 2: Configure Requirements
-In the goal settings GUI, go to the **Requirements** section:
-- **Time**: Set to `40d`
-- **Permission**: Set to `group.member`
+Rewards players in the `member` group once they've played 40 days.
 
-### Step 3: Configure Rewards
-In the **Rewards** section:
-- **Permission**: Add `group.veteran`
-- **Command**: Add `/give PLAYER_NAME diamond 64`
-- **Message**: Add `&6Congratulations! You are now a server Veteran!`
-- **Sound**: Select `ENTITY_PLAYER_LEVELUP` (that's actually the default sound)
+```yaml
+# Goals/veteran.yml
+active: true
+repeatable: false
+offline-rewards: false
+check-time-interval: '900'       # checked every 15 minutes
+check-time-timezone: server
+per-player-check: false
+verbose: false
+goal-sound: ENTITY_PLAYER_LEVELUP
+goal-message: '&6Congratulations! You are now a server Veteran!'
+requirements:
+  time: 3456000                  # 40d, stored in seconds
+  permissions:
+  - group.member
+  placeholders: []
+rewards:
+  permissions:
+  - group.veteran
+  commands:
+  - /give PLAYER_NAME diamond 64
+```
 
-### Step 4: Set a completion check schedule
-Click on the compass and type `900`: this will make the goal check for its completion each 15 minutes. 
+### Top Player Goal
 
-### Step 4: Activate
-Make sure the goal is activated in the main goal settings (look for the red/green concrete button).
+Awarded to the #1 player on the playtime leaderboard every Monday at midnight — even if they're offline, as long as they logged in at least once that week.
 
----
+```yaml
+# Goals/top_player.yml
+active: true
+repeatable: true
+offline-rewards: true
+check-time-interval: '0 0 0 ? * MON'   # every Monday at midnight
+check-time-timezone: server
+per-player-check: false                # required: offline-rewards needs the shared check
+verbose: false
+goal-sound: ENTITY_PLAYER_LEVELUP
+goal-message: '&6&lYou are the ultimate playtime champion!'
+requirements:
+  permissions: []
+  placeholders:
+  - '%PTM_nickname_top_1% == PLAYER_NAME'
+rewards:
+  permissions: []
+  commands:
+  - /broadcast PLAYER_NAME is our playtime champion!
+```
 
-## 🧪 Example: Top Player Goal
+> No `requirements.time` set here — the goal has no playtime requirement of its own, only the placeholder condition decides completion.
 
-Awarded exclusively to the player with the highest total playtime at the start of each week.
+### Playtime Cash Goal
 
-### Completion check: `0 0 0 ? * MON`
+Gives every player $1000 for each 5 minutes they spend online — a simple play-to-earn loop.
 
-### Repeatable: `true`
+```yaml
+# Goals/playtime_cash.yml
+active: true
+repeatable: true
+offline-rewards: false
+check-time-interval: '300'       # fires every 5 minutes, per player
+check-time-timezone: server
+per-player-check: true
+verbose: false
+goal-sound: ENTITY_EXPERIENCE_ORB_PICKUP
+goal-message: '&aYou earned &f$1000&a for your playtime!'
+requirements:
+  permissions: []
+  placeholders: []
+rewards:
+  permissions: []
+  commands:
+  - /eco give PLAYER_NAME 1000
+```
 
-### Offline rewards: `true`
-
-### Requirements:
-- **Placeholder Condition**: `%PTM_nickname_top_1% == PLAYER_NAME`
-
-### Rewards:
-- **Command**: `/broadcast PLAYER_NAME is our playtime champion!`
-- **Message**: `&6&lYou are the ultimate playtime champion!`
-
-Every Monday at midnight, the system checks who holds the #1 position on the playtime leaderboard. The top player will receive the reward even if they're offline at the time, as long as they joined the server at least once during the week.
+> No `requirements.time` set — the reward isn't gated by a playtime threshold, it's driven entirely by the check schedule: with `per-player-check: true` and `check-time-interval: '300'`, every player gets their own recurring check every 5 minutes of their session, and since the goal is `repeatable` with no other requirement, it pays out on every one of those checks. `offline-rewards` must stay `false` here — it has no effect once `per-player-check` is on.
 
 ---
