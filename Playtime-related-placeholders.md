@@ -13,7 +13,7 @@ Here's the updated markdown. The new placeholders are the onlinefor / afkfor fam
 | `%PTM_afk_playtime%` | Displays the current player's AFK playtime | Playtime format [can be customized](./playtime-formats) |
 | `%PTM_playtime_#%` | Displays the current player's total playtime converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
 | `%PTM_afk_playtime_#%` | Displays the current player's AFK playtime converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
-| `%PTM_onlinefor%` | Displays how long the current player has been online in their current session | Playtime format [can be customized](./playtime-formats). Returns `Loading...` until the player's data is available |
+| `%PTM_onlinefor%` | Displays how long the current player has been online in their current session | Playtime format [can be customized](./playtime-formats)|
 | `%PTM_onlinefor_#%` | Displays the current player's current session length converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
 | `%PTM_afkfor%` | Displays how long the current player has been continuously AFK in their current AFK streak | Playtime format [can be customized](./playtime-formats). Returns `0` (or its formatted equivalent) if the player isn't currently AFK |
 | `%PTM_afkfor_#%` | Displays the current player's current AFK streak length converted to a specific time unit | Replace `#` with one of the [available time units](Placeholders#available-time-units) |
