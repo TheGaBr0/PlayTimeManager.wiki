@@ -8,7 +8,7 @@
 
 ---
 
-### ⚙️ Features
+### Features
 - [Commands & permissions](Commands)
 - [Goals](Goals)
 - [Join streaks](Joinstreaks)
