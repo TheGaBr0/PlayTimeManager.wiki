@@ -12,6 +12,7 @@
 - [Commands & permissions](Commands)
 - [Goals](Goals)
 - [Join streaks](Joinstreaks)
+- [Web dashboard](Web-dashboard)
 
 ---
 
@@ -22,6 +23,7 @@
     - [Goals](Goals-related-placeholders)
     - [Leaderboard](Leaderboard-related-placeholders)
     - [Join streaks](Join-streaks-related-placeholders)
+    - [Journal](Journal-related-placeholders)
 
 ---
 

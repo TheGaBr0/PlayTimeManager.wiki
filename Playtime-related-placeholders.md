@@ -1,6 +1,3 @@
-Here's the updated markdown. The new placeholders are the onlinefor / afkfor family (added in 3.6.6) — current session length and current continuous-AFK-streak length, with per-unit and per-nickname variants.
-
-
 #### Go back to [Placeholders index](./placeholders)
 
 ## Placeholders

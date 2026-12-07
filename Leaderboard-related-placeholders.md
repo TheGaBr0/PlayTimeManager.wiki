@@ -29,6 +29,30 @@ placeholders:
 
 ---
 
+## Rolling window leaderboards
+
+The leaderboard can also be ranked over a [rolling window](./Journal-related-placeholders#rolling-windows), such as the last 24 hours or the last 7 days, instead of all time. Put the window after `top`, written `last<N><unit>` (for example `last7d`). These are computed from the session journal.
+
+| Placeholder | Description | Details |
+|------------|-------------|---------|
+| `%PTM_playtime_top_<window>_<rank>%` | Displays the playtime in the window of the player at `<rank>` | Playtime format [can be customized](./playtime-formats) |
+| `%PTM_playtime_top_<window>_#_<rank>%` | Displays the playtime in the window of the player at `<rank>` converted to a specific time unit | Replace `#` with one of the [available time units](./placeholders#available-time-units) |
+| `%PTM_afk_playtime_top_<window>_<rank>%` | Displays the AFK playtime in the window of the player at `<rank>` in the AFK leaderboard | Playtime format [can be customized](./playtime-formats) |
+| `%PTM_afk_playtime_top_<window>_#_<rank>%` | Displays the AFK playtime in the window of the player at `<rank>` in the AFK leaderboard converted to a specific time unit | Replace `#` with one of the [available time units](./placeholders#available-time-units) |
+| `%PTM_nickname_top_<window>_<rank>%` | Displays the username of the player at `<rank>` in the playtime leaderboard of the window | |
+
+For example, `%PTM_nickname_top_last7d_1%` is the player who played the most in the last 7 days, and `%PTM_playtime_top_last7d_1%` is how long they played.
+
+- `<window>` is written `last<N><unit>`, for example `last24h`, `last7d` or `last2w`. See the [window formats](./Journal-related-placeholders#rolling-windows) for the full list.
+- The playtime leaderboard and the AFK leaderboard are ranked separately, so the player at rank 1 for `afk_playtime` is not necessarily the one at rank 1 for `playtime`. There is no nickname placeholder for the AFK leaderboard.
+- Vanished time is not counted, and players hidden from the leaderboard do not appear.
+- Players with no time in the window are left out, so a rank beyond the number of players who played returns an error.
+- Values are cached and refreshed in the background. The first request after a restart, or for a new window, shows `Loading...` for a moment. The cache time can be changed with `placeholders.journal-top-cache-seconds` (30 seconds by default).
+
+The maximum supported value for `<rank>` is **100**.
+
+---
+
 ## Error messages
 
 Error messages are disabled by default. To enable them, set `enable-errors` to `true` under the `placeholders` field in `config.yaml`.

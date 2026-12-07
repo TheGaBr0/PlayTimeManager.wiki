@@ -16,6 +16,8 @@ List of available commands:
 - [/playtimereload](#playtimereload)
 - [/playtimeattribute](#playtimeattribute-playername-attribute-truefalse)
 - [/playtimebackup](#playtimebackup)
+- [/playtimejournal](#playtimejournal-player-from-hhmm-to-hhmm)
+- [/playtimeweb](#playtimeweb)
 - [/playtimemigration](#playtimemigration-startcancelstatus-dbtype)
 ---
 
@@ -89,8 +91,9 @@ Resets playtime data of players.
     - Learn about different types of join streaks [here](./Joinstreaks)
 - `joinstreak_rewards`: Resets join streak reward progress and restarts reward tracking
 - `goals`: Resets all completed goals data
+- `journal`: Resets the session journal (sessions, AFK and vanish intervals). A session still open starts again from now
 - `everything`: Resets all player data (equivalent to the old `all` parameter)
-    - Includes: playtime, goals, first join, last seen, and join streak data
+    - Includes: playtime, goals, first join, last seen, join streak data, and the journal
     - Does NOT reset server statistics - use `server_playtime` separately if needed
 
 **Important:** This action cannot be undone. 
@@ -280,6 +283,64 @@ Triggers a  manual database backup.
 **Default Access:** Disabled <br>
 **Alias:** `/ptbkp`
 
+## `/playtimejournal <player> <from> [HH:mm] <to> [HH:mm]`
+Shows how long a player was online, AFK and vanished in a period, and what they did in it, from the session journal.
+
+**Permission:** `playtime.journal`  
+**Default Access:** Disabled <br>
+**Alias:** `/ptjournal`
+
+**Usage:**
+- Dates are written `yyyy-MM-dd` and the optional times `HH:mm`, in the server's time zone
+- If `<from>` has no time, the period starts at midnight
+- If `<to>` has no time, the period includes that whole day, ending at the next midnight
+- The end of the period must be after its start
+- Long results are split into pages: use the clickable arrows, or add `p<number>` at the end (for example `p2`)
+
+**Examples:**
+```bash
+/playtimejournal Steve 2026-11-01 2026-11-07
+#Everything Steve did from 1 November to the end of 7 November
+/playtimejournal Steve 2026-11-01 18:00 2026-11-01 23:30
+#Only the evening of 1 November
+```
+
+## `/playtimeweb`
+> For a tutorial on the dashboard you can take a look [here](./Web-dashboard).
+
+Manages the accounts of the web dashboard. It only works while the dashboard is enabled (`web.enabled: true` in `config.yml`).
+
+**Permission:** `playtime.web`  
+**Default Access:** Disabled <br>
+**Alias:** `/ptweb`
+
+### Playtimeweb subcommands
+
+### `/playtimeweb adduser <name> [password]`
+Creates a dashboard account, or changes its password if it already exists.
+
+- The name can contain 1 to 32 letters, digits, `_`, `.` and `-`
+- The password must be at least 8 characters. If it is omitted a random one is generated and shown **only once**
+- Changing a password closes the sessions opened with the old one
+
+**Examples:**
+```bash
+/playtimeweb adduser Steve
+/playtimeweb adduser Steve MyPassword123
+```
+
+### `/playtimeweb removeuser <name>`
+Deletes an account and closes its sessions.
+
+### `/playtimeweb users`
+Lists the existing accounts.
+
+### `/playtimeweb sessions`
+Lists the people who are logged in right now, with the address they connected from and how long ago they logged in.
+
+### `/playtimeweb logout [name]`
+Closes the sessions of the specified account, or **all** sessions if no name is given. The accounts are kept and can log in again.
+
 ## `/playtimemigration <start|cancel|status> [dbtype]`
 Manages database migration operations.
 
@@ -318,7 +379,7 @@ Using `playtime.*` grants access to all playtime commands.
 |------------|------------------|
 | `playtime` | `/playtime` (view own playtime statistics) |
 | `playtime.others` | `/playtime <playername>` (view other players' playtime) |
-| `playtime.others.modify` | `/playtime <playername> add <time>` <br> `/playtime <playername> remove <time>`<br> `/playtime <playername> reset [all|db|stats|joinstreak]`  <br>`/playtimejoinstreak set <playername> <value>` |
+| `playtime.others.modify` | `/playtime <playername> add <time>` <br> `/playtime <playername> remove <time>`<br> `/playtime <playername> reset [resettype]`  <br>`/playtimejoinstreak set <playername> <value>` |
 | `playtime.others.modify.all` | All `/playtime.others.modify` commands with `*` wildcard (apply to all users) |
 |`playtime.others.attributes`| `/playtimeattribute <player> <attribute> [true\|false]` (manage players internal attributes of PlayTimeManager)|
 | `playtime.others.stats` | `/playtimestats <playername>` View another player's statistics (uses **player view** in GUI or formatted text output in console) |
@@ -332,6 +393,8 @@ Using `playtime.*` grants access to all playtime commands.
 | `playtime.joinstreak.seeplayer` | `/playtimejoinstreak seeplayer <playername>` (view another player's rewards GUI in read-only mode) |
 | `playtime.joinstreak.claim` | `/claimrewards` (manually claim available rewards) |
 | `playtime.joinstreak.claim.automatic` | Automatic reward claiming (no command needed - rewards are given automatically) |
+| `playtime.journal` | `/playtimejournal <player> <from> [HH:mm] <to> [HH:mm]` (view a player's journal for a period) |
+| `playtime.web` | `/playtimeweb` and its subcommands (manage the web dashboard accounts and sessions) |
 | `playtime.reload` | `/playtimereload` (reload configuration and goals) |
 | `playtime.backup` | `/playtimebackup` (trigger manual database backup) |
 | `playtime.*` | **All playtime commands** (global permission for all functionalities) |

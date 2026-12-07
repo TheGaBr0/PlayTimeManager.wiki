@@ -10,6 +10,7 @@ This wiki serves as a comprehensive guide to help you understand and make the mo
 - [Placeholders](./Placeholders)
 - [Goals](./Goals)
 - [Join streaks](./Joinstreaks)
+- [Web dashboard](./Web-dashboard)
 ---
 ### Customizations
 - [Playtime custom formats](./playtime-formats)
