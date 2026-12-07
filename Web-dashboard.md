@@ -28,6 +28,19 @@ Running `adduser` for an existing name changes that account's password and close
 | **Goals** | Every goal with its requirements, rewards and the players who completed it |
 | **Rewards** | Every join streak reward with its icon, requirements and who received it or is waiting to claim it |
 
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-overview.png"><img src="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-overview.png" alt="Overview" width="400"></a><br><sub>Overview</sub></td>
+<td align="center" width="50%"><a href="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-player.png"><img src="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-player.png" alt="Player details" width="400"></a><br><sub>Player details</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-goal.png"><img src="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-goal.png" alt="Goal details" width="400"></a><br><sub>Goal details</sub></td>
+<td align="center" width="50%"><a href="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-rewards.png"><img src="https://raw.githubusercontent.com/wiki/TheGaBr0/PlayTimeManager/images/dashboard-rewards.png" alt="Join streak rewards" width="400"></a><br><sub>Join streak rewards</sub></td>
+</tr>
+</table>
+
+Click an image to enlarge it.
+
 Reward icons are loaded from a public CDN (`cdn.jsdelivr.net`), so the browser of whoever opens the dashboard needs internet access to see them. If an icon can't be loaded, a placeholder is shown instead.
 
 Heavier queries are cached for a short time so that many people can look at the dashboard without loading the database. The overview refreshes every 30 seconds and the database size every 6 hours, so very recent changes can take a moment to show up.
